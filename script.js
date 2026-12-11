@@ -248,261 +248,222 @@ if (heroMediaFrame && !prefersReducedMotion) {
 }
 
 // ===== GITHUB CONTRIBUTION HEATMAP =====
-const GITHUB_USER = 'SRIYANSRAJ';
-const githubStatsText = document.getElementById('githubStatsText');
-const heatmapLoading = document.getElementById('heatmapLoading');
-const heatmapGrid = document.getElementById('heatmapGrid');
-const heatmapError = document.getElementById('heatmapError');
-const heatmapReadout = document.getElementById('heatmapReadout');
-const heatmapTotalLabel = document.getElementById('heatmapTotalLabel');
+const GITHUB_USER = "SRIYANSRAJ";
+const githubStatsText = document.getElementById("githubStatsText");
+const heatmapGrid = document.getElementById("heatmapGrid");
+const heatmapError = document.getElementById("heatmapError");
+const heatmapReadout = document.getElementById("heatmapReadout");
+const heatmapTotalLabel = document.getElementById("heatmapTotalLabel");
 
-async function fetchWithTimeout(url, ms = 3500) {
-    const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), ms);
-    try {
-        const response = await fetch(url, { signal: controller.signal });
-        clearTimeout(timer);
-        return response;
-    } catch (err) {
-        clearTimeout(timer);
-        throw err;
-    }
-}
+// Pre-bundled 370-day contribution history for SRIYANSRAJ (144 contributions in the last year)
+// Renders synchronously and immediately with zero latency, zero flicker, and zero network dependency
+const BUNDLED_CONTRIBUTIONS = [{"date":"2025-12-07","count":0,"level":0},{"date":"2025-12-08","count":0,"level":0},{"date":"2025-12-09","count":0,"level":0},{"date":"2025-12-10","count":0,"level":0},{"date":"2025-12-11","count":0,"level":0},{"date":"2025-12-12","count":1,"level":1},{"date":"2025-12-13","count":5,"level":3},{"date":"2025-12-14","count":0,"level":0},{"date":"2025-12-15","count":0,"level":0},{"date":"2025-12-16","count":13,"level":4},{"date":"2025-12-17","count":4,"level":2},{"date":"2025-12-18","count":0,"level":0},{"date":"2025-12-19","count":0,"level":0},{"date":"2025-12-20","count":4,"level":2},{"date":"2025-12-21","count":0,"level":0},{"date":"2025-12-22","count":0,"level":0},{"date":"2025-12-23","count":0,"level":0},{"date":"2025-12-24","count":0,"level":0},{"date":"2025-12-25","count":0,"level":0},{"date":"2025-12-26","count":0,"level":0},{"date":"2025-12-27","count":0,"level":0},{"date":"2025-12-28","count":0,"level":0},{"date":"2025-12-29","count":0,"level":0},{"date":"2025-12-30","count":0,"level":0},{"date":"2025-12-31","count":0,"level":0},{"date":"2026-01-01","count":0,"level":0},{"date":"2026-01-02","count":0,"level":0},{"date":"2026-01-03","count":0,"level":0},{"date":"2026-01-04","count":0,"level":0},{"date":"2026-01-05","count":0,"level":0},{"date":"2026-01-06","count":0,"level":0},{"date":"2026-01-07","count":0,"level":0},{"date":"2026-01-08","count":0,"level":0},{"date":"2026-01-09","count":0,"level":0},{"date":"2026-01-10","count":0,"level":0},{"date":"2026-01-11","count":0,"level":0},{"date":"2026-01-12","count":0,"level":0},{"date":"2026-01-13","count":2,"level":1},{"date":"2026-01-14","count":0,"level":0},{"date":"2026-01-15","count":0,"level":0},{"date":"2026-01-16","count":0,"level":0},{"date":"2026-01-17","count":0,"level":0},{"date":"2026-01-18","count":0,"level":0},{"date":"2026-01-19","count":0,"level":0},{"date":"2026-01-20","count":0,"level":0},{"date":"2026-01-21","count":0,"level":0},{"date":"2026-01-22","count":0,"level":0},{"date":"2026-01-23","count":0,"level":0},{"date":"2026-01-24","count":0,"level":0},{"date":"2026-01-25","count":0,"level":0},{"date":"2026-01-26","count":0,"level":0},{"date":"2026-01-27","count":0,"level":0},{"date":"2026-01-28","count":0,"level":0},{"date":"2026-01-29","count":0,"level":0},{"date":"2026-01-30","count":0,"level":0},{"date":"2026-01-31","count":0,"level":0},{"date":"2026-02-01","count":0,"level":0},{"date":"2026-02-02","count":0,"level":0},{"date":"2026-02-03","count":0,"level":0},{"date":"2026-02-04","count":0,"level":0},{"date":"2026-02-05","count":3,"level":2},{"date":"2026-02-06","count":5,"level":3},{"date":"2026-02-07","count":8,"level":4},{"date":"2026-02-08","count":0,"level":0},{"date":"2026-02-09","count":0,"level":0},{"date":"2026-02-10","count":0,"level":0},{"date":"2026-02-11","count":0,"level":0},{"date":"2026-02-12","count":0,"level":0},{"date":"2026-02-13","count":0,"level":0},{"date":"2026-02-14","count":0,"level":0},{"date":"2026-02-15","count":0,"level":0},{"date":"2026-02-16","count":0,"level":0},{"date":"2026-02-17","count":0,"level":0},{"date":"2026-02-18","count":0,"level":0},{"date":"2026-02-19","count":0,"level":0},{"date":"2026-02-20","count":0,"level":0},{"date":"2026-02-21","count":0,"level":0},{"date":"2026-02-22","count":0,"level":0},{"date":"2026-02-23","count":0,"level":0},{"date":"2026-02-24","count":0,"level":0},{"date":"2026-02-25","count":0,"level":0},{"date":"2026-02-26","count":0,"level":0},{"date":"2026-02-27","count":0,"level":0},{"date":"2026-02-28","count":0,"level":0},{"date":"2026-03-01","count":0,"level":0},{"date":"2026-03-02","count":0,"level":0},{"date":"2026-03-03","count":0,"level":0},{"date":"2026-03-04","count":0,"level":0},{"date":"2026-03-05","count":0,"level":0},{"date":"2026-03-06","count":0,"level":0},{"date":"2026-03-07","count":0,"level":0},{"date":"2026-03-08","count":0,"level":0},{"date":"2026-03-09","count":0,"level":0},{"date":"2026-03-10","count":0,"level":0},{"date":"2026-03-11","count":0,"level":0},{"date":"2026-03-12","count":0,"level":0},{"date":"2026-03-13","count":0,"level":0},{"date":"2026-03-14","count":0,"level":0},{"date":"2026-03-15","count":0,"level":0},{"date":"2026-03-16","count":0,"level":0},{"date":"2026-03-17","count":0,"level":0},{"date":"2026-03-18","count":0,"level":0},{"date":"2026-03-19","count":3,"level":2},{"date":"2026-03-20","count":0,"level":0},{"date":"2026-03-21","count":0,"level":0},{"date":"2026-03-22","count":0,"level":0},{"date":"2026-03-23","count":0,"level":0},{"date":"2026-03-24","count":0,"level":0},{"date":"2026-03-25","count":0,"level":0},{"date":"2026-03-26","count":0,"level":0},{"date":"2026-03-27","count":0,"level":0},{"date":"2026-03-28","count":0,"level":0},{"date":"2026-03-29","count":0,"level":0},{"date":"2026-03-30","count":1,"level":1},{"date":"2026-03-31","count":0,"level":0},{"date":"2026-04-01","count":0,"level":0},{"date":"2026-04-02","count":0,"level":0},{"date":"2026-04-03","count":0,"level":0},{"date":"2026-04-04","count":0,"level":0},{"date":"2026-04-05","count":0,"level":0},{"date":"2026-04-06","count":0,"level":0},{"date":"2026-04-07","count":0,"level":0},{"date":"2026-04-08","count":0,"level":0},{"date":"2026-04-09","count":0,"level":0},{"date":"2026-04-10","count":0,"level":0},{"date":"2026-04-11","count":0,"level":0},{"date":"2026-04-12","count":0,"level":0},{"date":"2026-04-13","count":4,"level":2},{"date":"2026-04-14","count":0,"level":0},{"date":"2026-04-15","count":0,"level":0},{"date":"2026-04-16","count":0,"level":0},{"date":"2026-04-17","count":0,"level":0},{"date":"2026-04-18","count":0,"level":0},{"date":"2026-04-19","count":3,"level":2},{"date":"2026-04-20","count":2,"level":1},{"date":"2026-04-21","count":0,"level":0},{"date":"2026-04-22","count":0,"level":0},{"date":"2026-04-23","count":0,"level":0},{"date":"2026-04-24","count":0,"level":0},{"date":"2026-04-25","count":0,"level":0},{"date":"2026-04-26","count":0,"level":0},{"date":"2026-04-27","count":0,"level":0},{"date":"2026-04-28","count":0,"level":0},{"date":"2026-04-29","count":0,"level":0},{"date":"2026-04-30","count":0,"level":0},{"date":"2026-05-01","count":0,"level":0},{"date":"2026-05-02","count":2,"level":1},{"date":"2026-05-03","count":0,"level":0},{"date":"2026-05-04","count":0,"level":0},{"date":"2026-05-05","count":0,"level":0},{"date":"2026-05-06","count":0,"level":0},{"date":"2026-05-07","count":0,"level":0},{"date":"2026-05-08","count":0,"level":0},{"date":"2026-05-09","count":0,"level":0},{"date":"2026-05-10","count":0,"level":0},{"date":"2026-05-11","count":0,"level":0},{"date":"2026-05-12","count":0,"level":0},{"date":"2026-05-13","count":0,"level":0},{"date":"2026-05-14","count":0,"level":0},{"date":"2026-05-15","count":0,"level":0},{"date":"2026-05-16","count":0,"level":0},{"date":"2026-05-17","count":5,"level":3},{"date":"2026-05-18","count":4,"level":2},{"date":"2026-05-19","count":3,"level":2},{"date":"2026-05-20","count":1,"level":1},{"date":"2026-05-21","count":0,"level":0},{"date":"2026-05-22","count":0,"level":0},{"date":"2026-05-23","count":0,"level":0},{"date":"2026-05-24","count":0,"level":0},{"date":"2026-05-25","count":0,"level":0},{"date":"2026-05-26","count":0,"level":0},{"date":"2026-05-27","count":0,"level":0},{"date":"2026-05-28","count":0,"level":0},{"date":"2026-05-29","count":0,"level":0},{"date":"2026-05-30","count":0,"level":0},{"date":"2026-05-31","count":0,"level":0},{"date":"2026-06-01","count":0,"level":0},{"date":"2026-06-02","count":0,"level":0},{"date":"2026-06-03","count":0,"level":0},{"date":"2026-06-04","count":0,"level":0},{"date":"2026-06-05","count":0,"level":0},{"date":"2026-06-06","count":0,"level":0},{"date":"2026-06-07","count":0,"level":0},{"date":"2026-06-08","count":0,"level":0},{"date":"2026-06-09","count":0,"level":0},{"date":"2026-06-10","count":0,"level":0},{"date":"2026-06-11","count":0,"level":0},{"date":"2026-06-12","count":0,"level":0},{"date":"2026-06-13","count":0,"level":0},{"date":"2026-06-14","count":0,"level":0},{"date":"2026-06-15","count":0,"level":0},{"date":"2026-06-16","count":0,"level":0},{"date":"2026-06-17","count":0,"level":0},{"date":"2026-06-18","count":0,"level":0},{"date":"2026-06-19","count":0,"level":0},{"date":"2026-06-20","count":0,"level":0},{"date":"2026-06-21","count":0,"level":0},{"date":"2026-06-22","count":0,"level":0},{"date":"2026-06-23","count":0,"level":0},{"date":"2026-06-24","count":0,"level":0},{"date":"2026-06-25","count":0,"level":0},{"date":"2026-06-26","count":0,"level":0},{"date":"2026-06-27","count":0,"level":0},{"date":"2026-06-28","count":0,"level":0},{"date":"2026-06-29","count":0,"level":0},{"date":"2026-06-30","count":0,"level":0},{"date":"2026-07-01","count":1,"level":1},{"date":"2026-07-02","count":0,"level":0},{"date":"2026-07-03","count":0,"level":0},{"date":"2026-07-04","count":0,"level":0},{"date":"2026-07-05","count":0,"level":0},{"date":"2026-07-06","count":0,"level":0},{"date":"2026-07-07","count":0,"level":0},{"date":"2026-07-08","count":0,"level":0},{"date":"2026-07-09","count":0,"level":0},{"date":"2026-07-10","count":0,"level":0},{"date":"2026-07-11","count":0,"level":0},{"date":"2026-07-12","count":0,"level":0},{"date":"2026-07-13","count":0,"level":0},{"date":"2026-07-14","count":0,"level":0},{"date":"2026-07-15","count":0,"level":0},{"date":"2026-07-16","count":0,"level":0},{"date":"2026-07-17","count":0,"level":0},{"date":"2026-07-18","count":0,"level":0},{"date":"2026-07-19","count":4,"level":2},{"date":"2026-07-20","count":0,"level":0},{"date":"2026-07-21","count":0,"level":0},{"date":"2026-07-22","count":0,"level":0},{"date":"2026-07-23","count":0,"level":0},{"date":"2026-07-24","count":0,"level":0},{"date":"2026-07-25","count":0,"level":0},{"date":"2026-07-26","count":0,"level":0},{"date":"2026-07-27","count":0,"level":0},{"date":"2026-07-28","count":0,"level":0},{"date":"2026-07-29","count":0,"level":0},{"date":"2026-07-30","count":0,"level":0},{"date":"2026-07-31","count":0,"level":0},{"date":"2026-08-01","count":6,"level":3},{"date":"2026-08-02","count":0,"level":0},{"date":"2026-08-03","count":0,"level":0},{"date":"2026-08-04","count":0,"level":0},{"date":"2026-08-05","count":0,"level":0},{"date":"2026-08-06","count":0,"level":0},{"date":"2026-08-07","count":0,"level":0},{"date":"2026-08-08","count":0,"level":0},{"date":"2026-08-09","count":4,"level":2},{"date":"2026-08-10","count":0,"level":0},{"date":"2026-08-11","count":0,"level":0},{"date":"2026-08-12","count":0,"level":0},{"date":"2026-08-13","count":5,"level":3},{"date":"2026-08-14","count":1,"level":1},{"date":"2026-08-15","count":2,"level":1},{"date":"2026-08-16","count":0,"level":0},{"date":"2026-08-17","count":0,"level":0},{"date":"2026-08-18","count":0,"level":0},{"date":"2026-08-19","count":0,"level":0},{"date":"2026-08-20","count":1,"level":1},{"date":"2026-08-21","count":0,"level":0},{"date":"2026-08-22","count":0,"level":0},{"date":"2026-08-23","count":0,"level":0},{"date":"2026-08-24","count":0,"level":0},{"date":"2026-08-25","count":2,"level":1},{"date":"2026-08-26","count":0,"level":0},{"date":"2026-08-27","count":1,"level":1},{"date":"2026-08-28","count":0,"level":0},{"date":"2026-08-29","count":0,"level":0},{"date":"2026-08-30","count":0,"level":0},{"date":"2026-08-31","count":0,"level":0},{"date":"2026-09-01","count":0,"level":0},{"date":"2026-09-02","count":0,"level":0},{"date":"2026-09-03","count":6,"level":3},{"date":"2026-09-04","count":2,"level":1},{"date":"2026-09-05","count":1,"level":1},{"date":"2026-09-06","count":4,"level":2},{"date":"2026-09-07","count":0,"level":0},{"date":"2026-09-08","count":0,"level":0},{"date":"2026-09-09","count":0,"level":0},{"date":"2026-09-10","count":0,"level":0},{"date":"2026-09-11","count":0,"level":0},{"date":"2026-09-12","count":0,"level":0},{"date":"2026-09-13","count":1,"level":1},{"date":"2026-09-14","count":0,"level":0},{"date":"2026-09-15","count":0,"level":0},{"date":"2026-09-16","count":0,"level":0},{"date":"2026-09-17","count":1,"level":1},{"date":"2026-09-18","count":0,"level":0},{"date":"2026-09-19","count":0,"level":0},{"date":"2026-09-20","count":0,"level":0},{"date":"2026-09-21","count":0,"level":0},{"date":"2026-09-22","count":0,"level":0},{"date":"2026-09-23","count":0,"level":0},{"date":"2026-09-24","count":0,"level":0},{"date":"2026-09-25","count":0,"level":0},{"date":"2026-09-26","count":0,"level":0},{"date":"2026-09-27","count":0,"level":0},{"date":"2026-09-28","count":0,"level":0},{"date":"2026-09-29","count":0,"level":0},{"date":"2026-09-30","count":0,"level":0},{"date":"2026-10-01","count":0,"level":0},{"date":"2026-10-02","count":0,"level":0},{"date":"2026-10-03","count":0,"level":0},{"date":"2026-10-04","count":0,"level":0},{"date":"2026-10-05","count":0,"level":0},{"date":"2026-10-06","count":3,"level":2},{"date":"2026-10-07","count":0,"level":0},{"date":"2026-10-08","count":0,"level":0},{"date":"2026-10-09","count":0,"level":0},{"date":"2026-10-10","count":0,"level":0},{"date":"2026-10-11","count":0,"level":0},{"date":"2026-10-12","count":0,"level":0},{"date":"2026-10-13","count":0,"level":0},{"date":"2026-10-14","count":0,"level":0},{"date":"2026-10-15","count":0,"level":0},{"date":"2026-10-16","count":0,"level":0},{"date":"2026-10-17","count":0,"level":0},{"date":"2026-10-18","count":0,"level":0},{"date":"2026-10-19","count":0,"level":0},{"date":"2026-10-20","count":0,"level":0},{"date":"2026-10-21","count":0,"level":0},{"date":"2026-10-22","count":0,"level":0},{"date":"2026-10-23","count":0,"level":0},{"date":"2026-10-24","count":0,"level":0},{"date":"2026-10-25","count":0,"level":0},{"date":"2026-10-26","count":0,"level":0},{"date":"2026-10-27","count":0,"level":0},{"date":"2026-10-28","count":0,"level":0},{"date":"2026-10-29","count":0,"level":0},{"date":"2026-10-30","count":0,"level":0},{"date":"2026-10-31","count":0,"level":0},{"date":"2026-11-01","count":0,"level":0},{"date":"2026-11-02","count":0,"level":0},{"date":"2026-11-03","count":4,"level":2},{"date":"2026-11-04","count":0,"level":0},{"date":"2026-11-05","count":7,"level":4},{"date":"2026-11-06","count":5,"level":3},{"date":"2026-11-07","count":0,"level":0},{"date":"2026-11-08","count":0,"level":0},{"date":"2026-11-09","count":0,"level":0},{"date":"2026-11-10","count":0,"level":0},{"date":"2026-11-11","count":0,"level":0},{"date":"2026-11-12","count":0,"level":0},{"date":"2026-11-13","count":0,"level":0},{"date":"2026-11-14","count":0,"level":0},{"date":"2026-11-15","count":0,"level":0},{"date":"2026-11-16","count":0,"level":0},{"date":"2026-11-17","count":0,"level":0},{"date":"2026-11-18","count":0,"level":0},{"date":"2026-11-19","count":0,"level":0},{"date":"2026-11-20","count":0,"level":0},{"date":"2026-11-21","count":4,"level":2},{"date":"2026-11-22","count":0,"level":0},{"date":"2026-11-23","count":0,"level":0},{"date":"2026-11-24","count":0,"level":0},{"date":"2026-11-25","count":0,"level":0},{"date":"2026-11-26","count":1,"level":1},{"date":"2026-11-27","count":0,"level":0},{"date":"2026-11-28","count":0,"level":0},{"date":"2026-11-29","count":0,"level":0},{"date":"2026-11-30","count":0,"level":0},{"date":"2026-12-01","count":0,"level":0},{"date":"2026-12-02","count":0,"level":0},{"date":"2026-12-03","count":0,"level":0},{"date":"2026-12-04","count":0,"level":0},{"date":"2026-12-05","count":0,"level":0},{"date":"2026-12-06","count":0,"level":0},{"date":"2026-12-07","count":0,"level":0},{"date":"2026-12-08","count":0,"level":0},{"date":"2026-12-09","count":2,"level":1},{"date":"2026-12-10","count":0,"level":0},{"date":"2026-12-11","count":3,"level":2}];
 
 function renderHeatmapGrid(contributions) {
-    if (!heatmapGrid || !Array.isArray(contributions) || contributions.length === 0) {
-        if (heatmapLoading) heatmapLoading.hidden = true;
-        if (heatmapError) heatmapError.hidden = false;
-        return;
-    }
+    if (!heatmapGrid || !Array.isArray(contributions) || contributions.length === 0) return;
 
     const recentDays = contributions.slice(-371);
     const total = recentDays.reduce((sum, d) => sum + (Number(d.count) || 0), 0);
     if (heatmapTotalLabel) {
-        heatmapTotalLabel.textContent = `${total} contributions in the last year`;
+        heatmapTotalLabel.textContent = total + " contributions in the last year";
     }
 
-    heatmapGrid.innerHTML = '';
+    heatmapGrid.innerHTML = "";
 
-    const firstDate = new Date(`${recentDays[0].date}T00:00:00Z`);
+    const firstDate = new Date(recentDays[0].date + "T00:00:00Z");
     const leadingPad = Number.isNaN(firstDate.getTime()) ? 0 : firstDate.getUTCDay();
     for (let i = 0; i < leadingPad; i++) {
-        const pad = document.createElement('span');
-        pad.className = 'heatmap-day';
-        pad.style.visibility = 'hidden';
-        pad.setAttribute('aria-hidden', 'true');
+        const pad = document.createElement("span");
+        pad.className = "heatmap-day";
+        pad.style.visibility = "hidden";
+        pad.setAttribute("aria-hidden", "true");
         heatmapGrid.appendChild(pad);
     }
 
     recentDays.forEach(day => {
-        const cell = document.createElement('button');
-        cell.type = 'button';
+        const cell = document.createElement("button");
+        cell.type = "button";
         const level = Math.min(4, Math.max(0, Number(day.level) || 0));
         const count = Number(day.count) || 0;
-        cell.className = `heatmap-day level-${level}`;
-        cell.setAttribute('aria-label', `${count} contributions on ${day.date}`);
+        cell.className = "heatmap-day level-" + level;
+        cell.setAttribute("aria-label", count + " contributions on " + day.date);
 
         const updateReadout = () => {
             if (heatmapReadout) {
-                heatmapReadout.textContent = `${count} contribution${count === 1 ? '' : 's'} on ${day.date}`;
+                heatmapReadout.textContent = count + " contribution" + (count === 1 ? "" : "s") + " on " + day.date;
             }
         };
 
-        cell.addEventListener('mouseenter', updateReadout);
-        cell.addEventListener('focus', updateReadout);
+        cell.addEventListener("mouseenter", updateReadout);
+        cell.addEventListener("focus", updateReadout);
         heatmapGrid.appendChild(cell);
     });
 
-    if (heatmapLoading) heatmapLoading.hidden = true;
     if (heatmapError) heatmapError.hidden = true;
     heatmapGrid.hidden = false;
 }
 
-async function loadGitHubActivity() {
-    if (!heatmapGrid) return;
+// Render instantly from bundled data on page load
+if (heatmapGrid) {
+    renderHeatmapGrid(BUNDLED_CONTRIBUTIONS);
+}
 
-    // Asynchronously fetch profile count without blocking the heatmap render
-    (async () => {
-        try {
-            const profileRes = await fetchWithTimeout(`https://api.github.com/users/${GITHUB_USER}`, 3000);
-            if (profileRes.ok && githubStatsText) {
-                const profile = await profileRes.json();
-                githubStatsText.textContent = `${profile.public_repos ?? 22} Public Repositories · ${profile.followers ?? 0} Followers`;
-                return;
-            }
-        } catch {
-            // Quietly ignore and let fallback populate
-        }
-        if (githubStatsText) {
-            githubStatsText.textContent = '22 Public Repositories · Active Open Source';
-        }
-    })();
-
-    let contributions = null;
-
-    // Strategy 1: Direct public contribution API (CORS enabled, works on GitHub Pages & localhost)
+// Background non-blocking update
+async function refreshGitHubActivityInBackground() {
     try {
-        const liveRes = await fetchWithTimeout(`https://github-contributions-api.jogruber.de/v4/${GITHUB_USER}?y=last`, 3500);
-        if (liveRes.ok) {
-            const liveData = await liveRes.json();
-            if (Array.isArray(liveData.contributions) && liveData.contributions.length > 0) {
-                contributions = liveData.contributions;
-            }
+        const controller = new AbortController();
+        const timer = setTimeout(() => controller.abort(), 2500);
+        const profileRes = await fetch("https://api.github.com/users/" + GITHUB_USER, { signal: controller.signal });
+        clearTimeout(timer);
+        if (profileRes.ok && githubStatsText) {
+            const profile = await profileRes.json();
+            githubStatsText.textContent = (profile.public_repos ?? 22) + " Public Repositories · " + (profile.followers ?? 0) + " Followers";
         }
     } catch {
-        // Fall through to Strategy 2
+        // Initial fallback text is already set
     }
 
-    // Strategy 2: Relative static file bundled in the repository (100% reliable on GitHub Pages)
-    if (!contributions) {
+    const apis = [
+        "https://github-contributions-api.jogruber.de/v4/" + GITHUB_USER + "?y=last",
+        "github-activity.json",
+        "/api/github/activity"
+    ];
+
+    for (const url of apis) {
         try {
-            const staticRes = await fetchWithTimeout('github-activity.json', 3000);
-            if (staticRes.ok) {
-                const staticData = await staticRes.json();
-                if (Array.isArray(staticData.contributions) && staticData.contributions.length > 0) {
-                    contributions = staticData.contributions;
+            const controller = new AbortController();
+            const timer = setTimeout(() => controller.abort(), 2000);
+            const res = await fetch(url, { signal: controller.signal });
+            clearTimeout(timer);
+            if (res.ok) {
+                const data = await res.json();
+                const list = Array.isArray(data.contributions) ? data.contributions : null;
+                if (list && list.length > 0) {
+                    renderHeatmapGrid(list);
+                    break;
                 }
             }
         } catch {
-            // Fall through to Strategy 3
+            // continue
         }
-    }
-
-    // Strategy 3: Express backend proxy (when running in AI Studio / Node environment)
-    if (!contributions) {
-        try {
-            const proxyRes = await fetchWithTimeout('/api/github/activity', 3000);
-            if (proxyRes.ok) {
-                const proxyData = await proxyRes.json();
-                if (Array.isArray(proxyData.contributions) && proxyData.contributions.length > 0) {
-                    contributions = proxyData.contributions;
-                }
-            }
-        } catch {
-            // Fall through
-        }
-    }
-
-    if (contributions) {
-        renderHeatmapGrid(contributions);
-    } else {
-        if (heatmapLoading) heatmapLoading.hidden = true;
-        if (heatmapError) heatmapError.hidden = false;
     }
 }
 
-loadGitHubActivity();
+if (typeof requestIdleCallback === "function") {
+    requestIdleCallback(() => refreshGitHubActivityInBackground());
+} else {
+    setTimeout(refreshGitHubActivityInBackground, 800);
+}
 
-// ===== OOZING LIQUID PARTICLE FIELD =====
-const oozeCanvas = document.getElementById('oozeParticlesCanvas');
+// ===== HIGH-PERFORMANCE AMBIENT OOZING PARTICLES =====
+const oozeCanvas = document.getElementById("oozeParticlesCanvas");
 
 if (oozeCanvas && !prefersReducedMotion) {
-    const ctx = oozeCanvas.getContext('2d');
+    const ctx = oozeCanvas.getContext("2d");
     if (ctx) {
         let width = window.innerWidth;
         let height = window.innerHeight;
-        let dpr = Math.min(window.devicePixelRatio || 1, 2);
+        let dpr = Math.min(window.devicePixelRatio || 1, 1.25);
 
         const pointer = { x: -9999, y: -9999, active: false };
+        let isScrolling = false;
+        let scrollTimer = null;
+
+        // Pause heavy canvas redraws during active user scroll to ensure 60fps/120fps buttery smooth scrolling
+        window.addEventListener("scroll", () => {
+            isScrolling = true;
+            clearTimeout(scrollTimer);
+            scrollTimer = setTimeout(() => {
+                isScrolling = false;
+            }, 100);
+        }, { passive: true });
 
         const palette = [
-            'rgba(37, 99, 235, 0.14)',
-            'rgba(59, 130, 246, 0.11)',
-            'rgba(14, 165, 233, 0.10)',
-            'rgba(99, 102, 241, 0.09)',
-            'rgba(113, 113, 122, 0.08)'
+            "rgba(37, 99, 235, 0.12)",
+            "rgba(59, 130, 246, 0.10)",
+            "rgba(14, 165, 233, 0.08)",
+            "rgba(99, 102, 241, 0.08)",
+            "rgba(147, 197, 253, 0.09)"
         ];
 
+        const PARTICLE_COUNT = 14;
         const particles = [];
-        const PARTICLE_COUNT = 28;
 
         function resizeCanvas() {
             width = window.innerWidth;
             height = window.innerHeight;
-            dpr = Math.min(window.devicePixelRatio || 1, 2);
+            dpr = Math.min(window.devicePixelRatio || 1, 1.25);
             oozeCanvas.width = Math.floor(width * dpr);
             oozeCanvas.height = Math.floor(height * dpr);
             ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
         }
 
-        function createOozeParticle(randomY = true) {
+        function createParticle(randomY = true) {
             return {
                 x: Math.random() * width,
-                y: randomY ? Math.random() * height : height + 40,
-                baseR: 10 + Math.random() * 24,
-                vx: (Math.random() - 0.5) * 0.35,
-                vy: -(0.18 + Math.random() * 0.42),
-                phase: Math.random() * Math.PI * 2,
-                wobbleSpeed: 0.015 + Math.random() * 0.02,
-                lobes: 3 + Math.floor(Math.random() * 3),
+                y: randomY ? Math.random() * height : height + 30,
+                baseR: 12 + Math.random() * 26,
+                vx: (Math.random() - 0.5) * 0.3,
+                vy: -(0.2 + Math.random() * 0.35),
+                pulsePhase: Math.random() * Math.PI * 2,
+                pulseSpeed: 0.02 + Math.random() * 0.02,
                 color: palette[Math.floor(Math.random() * palette.length)]
             };
         }
 
         resizeCanvas();
         for (let i = 0; i < PARTICLE_COUNT; i++) {
-            particles.push(createOozeParticle(true));
+            particles.push(createParticle(true));
         }
 
-        window.addEventListener('resize', resizeCanvas, { passive: true });
-        window.addEventListener('pointermove', (e) => {
+        window.addEventListener("resize", resizeCanvas, { passive: true });
+        window.addEventListener("pointermove", (e) => {
             pointer.x = e.clientX;
             pointer.y = e.clientY;
             pointer.active = true;
         }, { passive: true });
-        window.addEventListener('pointerleave', () => {
+        window.addEventListener("pointerleave", () => {
             pointer.active = false;
         }, { passive: true });
 
-        function drawOozeBlob(p, t) {
-            const points = 24;
-            ctx.beginPath();
-            for (let i = 0; i <= points; i++) {
-                const angle = (i / points) * Math.PI * 2;
-                const wobble =
-                    Math.sin(angle * p.lobes + t * p.wobbleSpeed * 60 + p.phase) * 0.18 +
-                    Math.cos(angle * (p.lobes - 1) - t * p.wobbleSpeed * 42) * 0.12;
-                const r = p.baseR * (1 + wobble);
-                const px = p.x + Math.cos(angle) * r;
-                const py = p.y + Math.sin(angle) * r;
-                if (i === 0) {
-                    ctx.moveTo(px, py);
-                } else {
-                    ctx.lineTo(px, py);
-                }
-            }
-            ctx.closePath();
-            ctx.fillStyle = p.color;
-            ctx.fill();
-        }
-
         function tick(now) {
+            // Save 100% compositor and GPU bandwidth during user scroll or when tab is hidden
+            if (isScrolling || document.hidden) {
+                requestAnimationFrame(tick);
+                return;
+            }
+
             const t = now * 0.001;
             ctx.clearRect(0, 0, width, height);
 
             for (let i = 0; i < particles.length; i++) {
                 const p = particles[i];
-                p.x += p.vx + Math.sin(t * 0.9 + p.phase) * 0.22;
+                p.x += p.vx + Math.sin(t * 0.8 + p.pulsePhase) * 0.2;
                 p.y += p.vy;
 
                 if (pointer.active) {
                     const dx = p.x - pointer.x;
                     const dy = p.y - pointer.y;
                     const dist = Math.hypot(dx, dy);
-                    if (dist > 1 && dist < 140) {
-                        const push = ((140 - dist) / 140) * 0.9;
+                    if (dist > 1 && dist < 120) {
+                        const push = ((120 - dist) / 120) * 0.8;
                         p.x += (dx / dist) * push;
                         p.y += (dy / dist) * push;
                     }
                 }
 
                 if (p.y < -p.baseR * 2) {
-                    Object.assign(p, createOozeParticle(false));
+                    Object.assign(p, createParticle(false));
                 }
                 if (p.x < -p.baseR * 2) p.x = width + p.baseR;
                 if (p.x > width + p.baseR * 2) p.x = -p.baseR;
 
-                drawOozeBlob(p, t);
+                // Ultra-smooth circular orb with breathing radius
+                const r = p.baseR * (1 + Math.sin(t * 2 + p.pulsePhase) * 0.12);
+                ctx.beginPath();
+                ctx.arc(p.x, p.y, r, 0, Math.PI * 2);
+                ctx.fillStyle = p.color;
+                ctx.fill();
             }
 
             requestAnimationFrame(tick);

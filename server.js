@@ -1,5 +1,6 @@
 import express from 'express';
 import path from 'path';
+import fs from 'fs';
 import { fileURLToPath } from 'url';
 
 const __filename = fileURLToPath(import.meta.url);
@@ -106,6 +107,16 @@ app.get('/api/github/activity', async (req, res) => {
 
     return res.json(payload);
   } catch (err) {
+    try {
+      const fallbackPath = path.join(__dirname, 'github-activity.json');
+      if (fs.existsSync(fallbackPath)) {
+        const raw = fs.readFileSync(fallbackPath, 'utf8');
+        const fallbackData = JSON.parse(raw);
+        return res.json(fallbackData);
+      }
+    } catch {
+      // quiet fallback failure
+    }
     return res.status(502).json({ error: 'Unable to fetch GitHub contributions' });
   }
 });
