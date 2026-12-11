@@ -22,6 +22,9 @@
 </head>
 
 <body>
+    <!-- Oozing Ambient Particle Field -->
+    <canvas id="oozeParticlesCanvas" class="ooze-canvas" aria-hidden="true"></canvas>
+
     <!-- Ambient Translucent Floating Shapes -->
     <div class="ambient-shapes" aria-hidden="true">
         <div class="float-shape shape-orb-1"></div>
@@ -41,6 +44,7 @@
                 <a href="#projects">Projects</a>
                 <a href="#about">About</a>
                 <a href="#journey">Journey</a>
+                <a href="#github">GitHub</a>
                 <a href="#contact">Contact</a>
             </nav>
 
@@ -61,6 +65,7 @@
             <a href="#projects">Projects</a>
             <a href="#about">About</a>
             <a href="#journey">Journey</a>
+            <a href="#github">GitHub</a>
             <a href="#contact">Contact</a>
             <a href="mailto:sriyansraj02@gmail.com" class="btn-primary mobile-cta">Get in Touch</a>
         </nav>
@@ -72,18 +77,9 @@
             <div class="container">
                 <div class="hero-split">
                     <div class="hero-copy">
-                        <p class="eyebrow-meta">
-                            <span>Class 11 ISC Student</span>
-                            <span aria-hidden="true">·</span>
-                            <span>Team KITT</span>
-                            <span aria-hidden="true">·</span>
-                            <span>India</span>
-                        </p>
-                        <h1 class="hero-title">Building browser-native engineering studios &amp; crisp web tools.</h1>
+                        <h1 class="hero-title">Sriyans Raj</h1>
                         <p class="hero-lead">
-                            I'm <strong>Sriyans Raj</strong> — a developer crafting interactive digital logic
-                            simulators, 3D virtual electronics workbenches, and minimalist web applications that feel
-                            effortless to use.
+                            Class 11 ISC Student · Web Developer · Co-creator at Team KITT
                         </p>
                         <div class="hero-cta-row">
                             <a href="#projects" class="btn-primary">Explore Projects</a>
@@ -99,12 +95,12 @@
                         </div>
                     </div>
 
-                    <div class="hero-media-frame">
+                    <div class="hero-media-frame" id="heroMediaFrame">
                         <div class="media-fallback" aria-hidden="true">
-                            <span>Sriyans Raj · Studio Workspace</span>
+                            <span>Sriyans Raj · Vibe Coding</span>
                         </div>
-                        <img src="/src/assets/images/hero_aesthetic_studio_1796995025298.jpg"
-                            alt="Minimalist architectural engineering desk with circuit schematic laptop and glass prism"
+                        <img src="/src/assets/images/hero_vibe_coder_1796998076070.jpg"
+                            alt="Illustration of a young developer vibe coding with a laptop at a cozy desk with evening city lights, desk lamp, plants, and breadboard"
                             class="hero-media-img" referrerpolicy="no-referrer">
                     </div>
                 </div>
@@ -167,7 +163,7 @@
                             <div class="media-fallback" aria-hidden="true">
                                 <span>DigiLab by Sriyans</span>
                             </div>
-                            <img src="/src/assets/images/digilab_logic_simulator_1796994614482.jpg"
+                            <img src="/src/assets/images/digilab_reference_1796997679977.jpg"
                                 alt="DigiLab by Sriyans digital logic simulator interface showing schematic gates, K-map, and oscilloscope"
                                 referrerpolicy="no-referrer">
                         </div>
@@ -211,8 +207,8 @@
                             <div class="media-fallback" aria-hidden="true">
                                 <span>KITT Workspace</span>
                             </div>
-                            <img src="/src/assets/images/kitt_virtual_hardware_1796994615896.jpg"
-                                alt="KITT Workspace 3D virtual breadboard lab with integrated circuits and dual-trace oscilloscope"
+                            <img src="/src/assets/images/kitt_workspace_reference_1796997680039.jpg"
+                                alt="KITT WORKSPACE 3D virtual breadboard lab with integrated circuits and dual-trace oscilloscope"
                                 referrerpolicy="no-referrer">
                         </div>
                         <div class="card-body">
@@ -223,7 +219,7 @@
                                 <span aria-hidden="true">·</span>
                                 <span>2026</span>
                             </div>
-                            <h3 class="card-title">KITT Workspace</h3>
+                            <h3 class="card-title">KITT WORKSPACE</h3>
                             <p class="card-summary">
                                 Full-stack electronics engineering and virtual hardware workspace combining an MNA
                                 analog solver, deterministic digital logic engine, Three.js 3D virtual breadboard,
@@ -565,8 +561,62 @@
             </div>
         </section>
 
+        <!-- GITHUB HEATMAP SECTION -->
+        <section class="section-block section-surface" id="github">
+            <div class="container">
+                <div class="section-header-row">
+                    <div>
+                        <p class="section-kicker">Open Source</p>
+                        <h2 class="section-heading">GitHub Contribution Heatmap</h2>
+                    </div>
+                    <a href="https://github.com/SRIYANSRAJ" target="_blank" rel="noopener noreferrer"
+                        class="btn-secondary btn-compact">
+                        @SRIYANSRAJ
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M7 17L17 7" />
+                            <path d="M7 7h10v10" />
+                        </svg>
+                    </a>
+                </div>
+
+                <div class="github-heatmap-card">
+                    <div class="github-meta-row">
+                        <div class="github-profile-brief">
+                            <span class="github-handle">SRIYANSRAJ</span>
+                            <span class="github-stats-line" id="githubStatsText">Loading live GitHub activity…</span>
+                        </div>
+                        <div class="heatmap-legend" aria-label="Contribution intensity legend">
+                            <span>Less</span>
+                            <span class="legend-cell level-0"></span>
+                            <span class="legend-cell level-1"></span>
+                            <span class="legend-cell level-2"></span>
+                            <span class="legend-cell level-3"></span>
+                            <span class="legend-cell level-4"></span>
+                            <span>More</span>
+                        </div>
+                    </div>
+
+                    <div class="heatmap-viewport" id="heatmapViewport">
+                        <div class="heatmap-loading" id="heatmapLoading">Fetching contribution calendar…</div>
+                        <div class="heatmap-grid" id="heatmapGrid" hidden></div>
+                        <div class="heatmap-error" id="heatmapError" hidden>
+                            <p>Live GitHub chart preview is unavailable right now.</p>
+                            <a href="https://github.com/SRIYANSRAJ" target="_blank" rel="noopener noreferrer"
+                                class="inline-link">View contributions on GitHub &rarr;</a>
+                        </div>
+                    </div>
+
+                    <div class="heatmap-footer-row">
+                        <span class="heatmap-tooltip-readout" id="heatmapReadout">Hover a day cell to inspect commits</span>
+                        <span class="heatmap-year-label" id="heatmapTotalLabel">Last 12 months</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
         <!-- CONTACT SECTION -->
-        <section class="section-block section-surface" id="contact">
+        <section class="section-block" id="contact">
             <div class="container">
                 <div class="contact-box">
                     <div class="contact-copy">
@@ -592,6 +642,11 @@
                             <span class="channel-label">Scratch</span>
                             <span class="channel-value">I-AM-A-GAME-BUILDER</span>
                         </a>
+                        <button type="button" class="channel-row channel-copy-btn" id="discordCopyBtn"
+                            data-discord="cookergnat46828" title="Copy Discord username">
+                            <span class="channel-label">Discord</span>
+                            <span class="channel-value" id="discordHandle">cookergnat46828</span>
+                        </button>
                     </div>
                 </div>
             </div>
@@ -599,7 +654,7 @@
     </main>
 
     <!-- FOOTER -->
-    <footer class="site-footer">
+    <footer class="site-footer section-surface">
         <div class="container footer-inner">
             <span class="footer-brand">Sriyans Raj &copy; 2026</span>
             <div class="footer-links">

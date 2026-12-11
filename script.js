@@ -83,7 +83,7 @@ const PROJECT_DETAILS = {
     },
     kitt: {
         meta: 'Flagship Workstation · Team KITT · 2026',
-        title: 'KITT Workspace',
+        title: 'KITT WORKSPACE',
         desc: 'A full-stack electronics engineering and virtual hardware workstation uniting deterministic digital simulation, Modified Nodal Analysis (MNA) analog solving, interactive 3D breadboard prototyping, and embedded C++ development.',
         highlights: [
             { label: 'Dual MNA & Digital Engines', text: 'Solves nonlinear semiconductor junctions, NE555 timers, op-amps (LM358/LM741), and 74HC logic ICs with continuous circuit safety diagnostics.' },
@@ -208,3 +208,238 @@ document.addEventListener('keydown', (e) => {
         closeProjectModal();
     }
 });
+
+// ===== DISCORD USERNAME COPY =====
+const discordCopyBtn = document.getElementById('discordCopyBtn');
+const discordHandle = document.getElementById('discordHandle');
+
+if (discordCopyBtn && discordHandle) {
+    discordCopyBtn.addEventListener('click', async () => {
+        const username = discordCopyBtn.getAttribute('data-discord') || 'cookergnat46828';
+        try {
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                await navigator.clipboard.writeText(username);
+                discordHandle.textContent = `Copied: ${username}`;
+                setTimeout(() => {
+                    discordHandle.textContent = username;
+                }, 2000);
+            }
+        } catch {
+            discordHandle.textContent = username;
+        }
+    });
+}
+
+// ===== HERO IMAGE SUBTLE POINTER PARALLAX =====
+const heroMediaFrame = document.getElementById('heroMediaFrame');
+const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+if (heroMediaFrame && !prefersReducedMotion) {
+    heroMediaFrame.addEventListener('pointermove', (e) => {
+        const rect = heroMediaFrame.getBoundingClientRect();
+        const x = (e.clientX - rect.left) / rect.width - 0.5;
+        const y = (e.clientY - rect.top) / rect.height - 0.5;
+        heroMediaFrame.style.transform = `perspective(900px) rotateY(${(x * 5).toFixed(2)}deg) rotateX(${(-y * 5).toFixed(2)}deg) translate3d(0, -6px, 0)`;
+    });
+
+    heroMediaFrame.addEventListener('pointerleave', () => {
+        heroMediaFrame.style.transform = '';
+    });
+}
+
+// ===== GITHUB CONTRIBUTION HEATMAP =====
+const githubStatsText = document.getElementById('githubStatsText');
+const heatmapLoading = document.getElementById('heatmapLoading');
+const heatmapGrid = document.getElementById('heatmapGrid');
+const heatmapError = document.getElementById('heatmapError');
+const heatmapReadout = document.getElementById('heatmapReadout');
+const heatmapTotalLabel = document.getElementById('heatmapTotalLabel');
+
+async function loadGitHubActivity() {
+    if (!heatmapGrid) return;
+
+    try {
+        const res = await fetch('/api/github/activity');
+        if (!res.ok) throw new Error('GitHub activity endpoint error');
+        const data = await res.json();
+
+        if (githubStatsText) {
+            if (data.profile) {
+                githubStatsText.textContent = `${data.profile.publicRepos} Public Repositories · ${data.profile.followers} Followers`;
+            } else {
+                githubStatsText.textContent = 'Public Repositories & Activity';
+            }
+        }
+
+        const contributions = Array.isArray(data.contributions) ? data.contributions : [];
+        if (contributions.length === 0) throw new Error('No contribution entries');
+
+        const recentDays = contributions.slice(-371);
+        const total = recentDays.reduce((sum, d) => sum + (Number(d.count) || 0), 0);
+        if (heatmapTotalLabel) {
+            heatmapTotalLabel.textContent = `${total} contributions in the last year`;
+        }
+
+        heatmapGrid.innerHTML = '';
+
+        const firstDate = new Date(`${recentDays[0].date}T00:00:00Z`);
+        const leadingPad = Number.isNaN(firstDate.getTime()) ? 0 : firstDate.getUTCDay();
+        for (let i = 0; i < leadingPad; i++) {
+            const pad = document.createElement('span');
+            pad.className = 'heatmap-day';
+            pad.style.visibility = 'hidden';
+            pad.setAttribute('aria-hidden', 'true');
+            heatmapGrid.appendChild(pad);
+        }
+
+        recentDays.forEach(day => {
+            const cell = document.createElement('button');
+            cell.type = 'button';
+            const level = Math.min(4, Math.max(0, Number(day.level) || 0));
+            const count = Number(day.count) || 0;
+            cell.className = `heatmap-day level-${level}`;
+            cell.setAttribute('aria-label', `${count} contributions on ${day.date}`);
+            cell.addEventListener('mouseenter', () => {
+                if (heatmapReadout) {
+                    heatmapReadout.textContent = `${count} contribution${count === 1 ? '' : 's'} on ${day.date}`;
+                }
+            });
+            cell.addEventListener('focus', () => {
+                if (heatmapReadout) {
+                    heatmapReadout.textContent = `${count} contribution${count === 1 ? '' : 's'} on ${day.date}`;
+                }
+            });
+            heatmapGrid.appendChild(cell);
+        });
+
+        if (heatmapLoading) heatmapLoading.hidden = true;
+        heatmapGrid.hidden = false;
+    } catch {
+        if (githubStatsText) {
+            githubStatsText.textContent = 'Public Repositories & Activity';
+        }
+        if (heatmapLoading) heatmapLoading.hidden = true;
+        if (heatmapError) heatmapError.hidden = false;
+    }
+}
+
+loadGitHubActivity();
+
+// ===== OOZING LIQUID PARTICLE FIELD =====
+const oozeCanvas = document.getElementById('oozeParticlesCanvas');
+
+if (oozeCanvas && !prefersReducedMotion) {
+    const ctx = oozeCanvas.getContext('2d');
+    if (ctx) {
+        let width = window.innerWidth;
+        let height = window.innerHeight;
+        let dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+        const pointer = { x: -9999, y: -9999, active: false };
+
+        const palette = [
+            'rgba(37, 99, 235, 0.14)',
+            'rgba(59, 130, 246, 0.11)',
+            'rgba(14, 165, 233, 0.10)',
+            'rgba(99, 102, 241, 0.09)',
+            'rgba(113, 113, 122, 0.08)'
+        ];
+
+        const particles = [];
+        const PARTICLE_COUNT = 28;
+
+        function resizeCanvas() {
+            width = window.innerWidth;
+            height = window.innerHeight;
+            dpr = Math.min(window.devicePixelRatio || 1, 2);
+            oozeCanvas.width = Math.floor(width * dpr);
+            oozeCanvas.height = Math.floor(height * dpr);
+            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        }
+
+        function createOozeParticle(randomY = true) {
+            return {
+                x: Math.random() * width,
+                y: randomY ? Math.random() * height : height + 40,
+                baseR: 10 + Math.random() * 24,
+                vx: (Math.random() - 0.5) * 0.35,
+                vy: -(0.18 + Math.random() * 0.42),
+                phase: Math.random() * Math.PI * 2,
+                wobbleSpeed: 0.015 + Math.random() * 0.02,
+                lobes: 3 + Math.floor(Math.random() * 3),
+                color: palette[Math.floor(Math.random() * palette.length)]
+            };
+        }
+
+        resizeCanvas();
+        for (let i = 0; i < PARTICLE_COUNT; i++) {
+            particles.push(createOozeParticle(true));
+        }
+
+        window.addEventListener('resize', resizeCanvas, { passive: true });
+        window.addEventListener('pointermove', (e) => {
+            pointer.x = e.clientX;
+            pointer.y = e.clientY;
+            pointer.active = true;
+        }, { passive: true });
+        window.addEventListener('pointerleave', () => {
+            pointer.active = false;
+        }, { passive: true });
+
+        function drawOozeBlob(p, t) {
+            const points = 24;
+            ctx.beginPath();
+            for (let i = 0; i <= points; i++) {
+                const angle = (i / points) * Math.PI * 2;
+                const wobble =
+                    Math.sin(angle * p.lobes + t * p.wobbleSpeed * 60 + p.phase) * 0.18 +
+                    Math.cos(angle * (p.lobes - 1) - t * p.wobbleSpeed * 42) * 0.12;
+                const r = p.baseR * (1 + wobble);
+                const px = p.x + Math.cos(angle) * r;
+                const py = p.y + Math.sin(angle) * r;
+                if (i === 0) {
+                    ctx.moveTo(px, py);
+                } else {
+                    ctx.lineTo(px, py);
+                }
+            }
+            ctx.closePath();
+            ctx.fillStyle = p.color;
+            ctx.fill();
+        }
+
+        function tick(now) {
+            const t = now * 0.001;
+            ctx.clearRect(0, 0, width, height);
+
+            for (let i = 0; i < particles.length; i++) {
+                const p = particles[i];
+                p.x += p.vx + Math.sin(t * 0.9 + p.phase) * 0.22;
+                p.y += p.vy;
+
+                if (pointer.active) {
+                    const dx = p.x - pointer.x;
+                    const dy = p.y - pointer.y;
+                    const dist = Math.hypot(dx, dy);
+                    if (dist > 1 && dist < 140) {
+                        const push = ((140 - dist) / 140) * 0.9;
+                        p.x += (dx / dist) * push;
+                        p.y += (dy / dist) * push;
+                    }
+                }
+
+                if (p.y < -p.baseR * 2) {
+                    Object.assign(p, createOozeParticle(false));
+                }
+                if (p.x < -p.baseR * 2) p.x = width + p.baseR;
+                if (p.x > width + p.baseR * 2) p.x = -p.baseR;
+
+                drawOozeBlob(p, t);
+            }
+
+            requestAnimationFrame(tick);
+        }
+
+        requestAnimationFrame(tick);
+    }
+}

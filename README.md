@@ -27,6 +27,14 @@ Here are the technologies and tools I use to bring ideas to life:
 
 ## 📂 Featured Projects
 
+### ⚡ DigiLab by Sriyans
+A browser-native digital logic simulator, Boolean verification workbench, and real-time collaborative circuit studio built by Team KITT.
+* **Tech Stack:** React 19, TypeScript, Tailwind CSS, Supabase Realtime
+
+### 🔬 KITT WORKSPACE
+Full-stack electronics engineering and virtual hardware workspace featuring MNA analog solving, deterministic digital simulation, interactive Three.js 3D breadboard lab, sensor modules, oscilloscope, MCU C++ IDE, and AI copilot.
+* **Tech Stack:** React 19, Three.js, TypeScript, Express
+
 ### 🤖 Jarvis — AI Assistant
 An intelligent assistant interface featuring a futuristic user interface, voice interactions, and fluid animations inspired by Iron Man's iconic AI.
 * **Tech Stack:** HTML, CSS, JavaScript
