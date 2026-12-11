@@ -248,6 +248,7 @@ if (heroMediaFrame && !prefersReducedMotion) {
 }
 
 // ===== GITHUB CONTRIBUTION HEATMAP =====
+const GITHUB_USER = 'SRIYANSRAJ';
 const githubStatsText = document.getElementById('githubStatsText');
 const heatmapLoading = document.getElementById('heatmapLoading');
 const heatmapGrid = document.getElementById('heatmapGrid');
@@ -255,69 +256,136 @@ const heatmapError = document.getElementById('heatmapError');
 const heatmapReadout = document.getElementById('heatmapReadout');
 const heatmapTotalLabel = document.getElementById('heatmapTotalLabel');
 
+async function fetchWithTimeout(url, ms = 3500) {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), ms);
+    try {
+        const response = await fetch(url, { signal: controller.signal });
+        clearTimeout(timer);
+        return response;
+    } catch (err) {
+        clearTimeout(timer);
+        throw err;
+    }
+}
+
+function renderHeatmapGrid(contributions) {
+    if (!heatmapGrid || !Array.isArray(contributions) || contributions.length === 0) {
+        if (heatmapLoading) heatmapLoading.hidden = true;
+        if (heatmapError) heatmapError.hidden = false;
+        return;
+    }
+
+    const recentDays = contributions.slice(-371);
+    const total = recentDays.reduce((sum, d) => sum + (Number(d.count) || 0), 0);
+    if (heatmapTotalLabel) {
+        heatmapTotalLabel.textContent = `${total} contributions in the last year`;
+    }
+
+    heatmapGrid.innerHTML = '';
+
+    const firstDate = new Date(`${recentDays[0].date}T00:00:00Z`);
+    const leadingPad = Number.isNaN(firstDate.getTime()) ? 0 : firstDate.getUTCDay();
+    for (let i = 0; i < leadingPad; i++) {
+        const pad = document.createElement('span');
+        pad.className = 'heatmap-day';
+        pad.style.visibility = 'hidden';
+        pad.setAttribute('aria-hidden', 'true');
+        heatmapGrid.appendChild(pad);
+    }
+
+    recentDays.forEach(day => {
+        const cell = document.createElement('button');
+        cell.type = 'button';
+        const level = Math.min(4, Math.max(0, Number(day.level) || 0));
+        const count = Number(day.count) || 0;
+        cell.className = `heatmap-day level-${level}`;
+        cell.setAttribute('aria-label', `${count} contributions on ${day.date}`);
+
+        const updateReadout = () => {
+            if (heatmapReadout) {
+                heatmapReadout.textContent = `${count} contribution${count === 1 ? '' : 's'} on ${day.date}`;
+            }
+        };
+
+        cell.addEventListener('mouseenter', updateReadout);
+        cell.addEventListener('focus', updateReadout);
+        heatmapGrid.appendChild(cell);
+    });
+
+    if (heatmapLoading) heatmapLoading.hidden = true;
+    if (heatmapError) heatmapError.hidden = true;
+    heatmapGrid.hidden = false;
+}
+
 async function loadGitHubActivity() {
     if (!heatmapGrid) return;
 
-    try {
-        const res = await fetch('/api/github/activity');
-        if (!res.ok) throw new Error('GitHub activity endpoint error');
-        const data = await res.json();
-
+    // Asynchronously fetch profile count without blocking the heatmap render
+    (async () => {
+        try {
+            const profileRes = await fetchWithTimeout(`https://api.github.com/users/${GITHUB_USER}`, 3000);
+            if (profileRes.ok && githubStatsText) {
+                const profile = await profileRes.json();
+                githubStatsText.textContent = `${profile.public_repos ?? 22} Public Repositories · ${profile.followers ?? 0} Followers`;
+                return;
+            }
+        } catch {
+            // Quietly ignore and let fallback populate
+        }
         if (githubStatsText) {
-            if (data.profile) {
-                githubStatsText.textContent = `${data.profile.publicRepos} Public Repositories · ${data.profile.followers} Followers`;
-            } else {
-                githubStatsText.textContent = 'Public Repositories & Activity';
+            githubStatsText.textContent = '22 Public Repositories · Active Open Source';
+        }
+    })();
+
+    let contributions = null;
+
+    // Strategy 1: Direct public contribution API (CORS enabled, works on GitHub Pages & localhost)
+    try {
+        const liveRes = await fetchWithTimeout(`https://github-contributions-api.jogruber.de/v4/${GITHUB_USER}?y=last`, 3500);
+        if (liveRes.ok) {
+            const liveData = await liveRes.json();
+            if (Array.isArray(liveData.contributions) && liveData.contributions.length > 0) {
+                contributions = liveData.contributions;
             }
         }
-
-        const contributions = Array.isArray(data.contributions) ? data.contributions : [];
-        if (contributions.length === 0) throw new Error('No contribution entries');
-
-        const recentDays = contributions.slice(-371);
-        const total = recentDays.reduce((sum, d) => sum + (Number(d.count) || 0), 0);
-        if (heatmapTotalLabel) {
-            heatmapTotalLabel.textContent = `${total} contributions in the last year`;
-        }
-
-        heatmapGrid.innerHTML = '';
-
-        const firstDate = new Date(`${recentDays[0].date}T00:00:00Z`);
-        const leadingPad = Number.isNaN(firstDate.getTime()) ? 0 : firstDate.getUTCDay();
-        for (let i = 0; i < leadingPad; i++) {
-            const pad = document.createElement('span');
-            pad.className = 'heatmap-day';
-            pad.style.visibility = 'hidden';
-            pad.setAttribute('aria-hidden', 'true');
-            heatmapGrid.appendChild(pad);
-        }
-
-        recentDays.forEach(day => {
-            const cell = document.createElement('button');
-            cell.type = 'button';
-            const level = Math.min(4, Math.max(0, Number(day.level) || 0));
-            const count = Number(day.count) || 0;
-            cell.className = `heatmap-day level-${level}`;
-            cell.setAttribute('aria-label', `${count} contributions on ${day.date}`);
-            cell.addEventListener('mouseenter', () => {
-                if (heatmapReadout) {
-                    heatmapReadout.textContent = `${count} contribution${count === 1 ? '' : 's'} on ${day.date}`;
-                }
-            });
-            cell.addEventListener('focus', () => {
-                if (heatmapReadout) {
-                    heatmapReadout.textContent = `${count} contribution${count === 1 ? '' : 's'} on ${day.date}`;
-                }
-            });
-            heatmapGrid.appendChild(cell);
-        });
-
-        if (heatmapLoading) heatmapLoading.hidden = true;
-        heatmapGrid.hidden = false;
     } catch {
-        if (githubStatsText) {
-            githubStatsText.textContent = 'Public Repositories & Activity';
+        // Fall through to Strategy 2
+    }
+
+    // Strategy 2: Relative static file bundled in the repository (100% reliable on GitHub Pages)
+    if (!contributions) {
+        try {
+            const staticRes = await fetchWithTimeout('github-activity.json', 3000);
+            if (staticRes.ok) {
+                const staticData = await staticRes.json();
+                if (Array.isArray(staticData.contributions) && staticData.contributions.length > 0) {
+                    contributions = staticData.contributions;
+                }
+            }
+        } catch {
+            // Fall through to Strategy 3
         }
+    }
+
+    // Strategy 3: Express backend proxy (when running in AI Studio / Node environment)
+    if (!contributions) {
+        try {
+            const proxyRes = await fetchWithTimeout('/api/github/activity', 3000);
+            if (proxyRes.ok) {
+                const proxyData = await proxyRes.json();
+                if (Array.isArray(proxyData.contributions) && proxyData.contributions.length > 0) {
+                    contributions = proxyData.contributions;
+                }
+            }
+        } catch {
+            // Fall through
+        }
+    }
+
+    if (contributions) {
+        renderHeatmapGrid(contributions);
+    } else {
         if (heatmapLoading) heatmapLoading.hidden = true;
         if (heatmapError) heatmapError.hidden = false;
     }
