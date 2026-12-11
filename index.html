@@ -5,420 +5,650 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description"
-        content="Portfolio of Sriyans Raj — Class 11 ISC student, vibe coder, and web developer from India.">
-    <meta name="keywords" content="Sriyans Raj, portfolio, web developer, vibe coding, ISC student, India">
+        content="Portfolio of Sriyans Raj — Class 11 ISC student, web developer, and co-creator of DigiLab and KITT Workspace.">
+    <meta name="keywords"
+        content="Sriyans Raj, DigiLab, KITT Workspace, portfolio, digital logic simulator, web developer, India">
     <meta property="og:title" content="Sriyans Raj | Portfolio">
-    <meta property="og:description" content="Explore the projects and journey of Sriyans Raj.">
+    <meta property="og:description"
+        content="Explore DigiLab, KITT Workspace, and web engineering projects by Sriyans Raj.">
     <title>Sriyans Raj | Portfolio</title>
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
-        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Outfit:wght@400;600;700;800;900&display=swap"
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
         rel="stylesheet">
     <link rel="stylesheet" href="styles.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
 
 <body>
-    <!-- Floating Sidebar Nav Dots -->
-    <nav class="sidebar-nav" id="sidebarNav">
-        <a href="#hero" class="dot active" data-section="hero" title="Home"></a>
-        <a href="#about" class="dot" data-section="about" title="About"></a>
-        <a href="#journey" class="dot" data-section="journey" title="Journey"></a>
-        <a href="#skills" class="dot" data-section="skills" title="Skills"></a>
-        <a href="#projects" class="dot" data-section="projects" title="Projects"></a>
-        <a href="#github" class="dot" data-section="github" title="GitHub"></a>
-        <a href="#scratch" class="dot" data-section="scratch" title="Scratch"></a>
-        <a href="#funfacts" class="dot" data-section="funfacts" title="Fun Facts"></a>
-        <a href="#contact" class="dot" data-section="contact" title="Contact"></a>
-    </nav>
-
-    <!-- Top Navbar -->
-    <nav class="navbar" id="navbar">
-        <div class="logo">SR<span class="logo-dot">.</span></div>
-        <ul class="nav-links">
-            <li><a href="#about">About</a></li>
-            <li><a href="#skills">Skills</a></li>
-            <li><a href="#projects">Projects</a></li>
-            <li><a href="#github">GitHub</a></li>
-            <li><a href="#contact">Contact</a></li>
-        </ul>
-        <button class="hamburger" id="hamburger" aria-label="Menu">
-            <span></span><span></span><span></span>
-        </button>
-    </nav>
-
-    <!-- Mobile Menu -->
-    <div class="mobile-menu" id="mobileMenu">
-        <a href="#about">About</a>
-        <a href="#journey">Journey</a>
-        <a href="#skills">Skills</a>
-        <a href="#projects">Projects</a>
-        <a href="#github">GitHub</a>
-        <a href="#scratch">Scratch</a>
-        <a href="#contact">Contact</a>
+    <!-- Ambient Translucent Floating Shapes -->
+    <div class="ambient-shapes" aria-hidden="true">
+        <div class="float-shape shape-orb-1"></div>
+        <div class="float-shape shape-orb-2"></div>
+        <div class="float-shape shape-ring-1"></div>
+        <div class="float-shape shape-ring-2"></div>
+        <div class="float-shape shape-prism-1"></div>
+        <div class="float-shape shape-prism-2"></div>
     </div>
 
-    <!-- HERO -->
-    <header class="hero" id="hero">
-        <div class="hero-particles" id="particles"></div>
-        <div class="hero-content reveal fade-up">
-            <p class="hero-badge">🇮🇳 Based in India</p>
-            <h2 class="greeting">Hi there, I'm</h2>
-            <h1 class="name">Sriyans Raj</h1>
-            <p class="tagline">Class 11th ISC Student · Vibe Coder · Web Developer</p>
-            <div class="hero-buttons">
-                <a href="#projects" class="btn primary-btn">View My Work</a>
-                <a href="#contact" class="btn secondary-btn">Get In Touch</a>
-                <a href="https://github.com/SRIYANSRAJ" target="_blank" class="btn ghost-btn"><i
-                        class="fab fa-github"></i> GitHub</a>
+    <!-- Top Navigation (3-Zone Contract) -->
+    <header class="site-header" id="siteHeader">
+        <div class="header-inner">
+            <a href="#hero" class="brand-mark">Sriyans Raj</a>
+
+            <nav class="primary-nav" aria-label="Primary Navigation">
+                <a href="#projects">Projects</a>
+                <a href="#about">About</a>
+                <a href="#journey">Journey</a>
+                <a href="#contact">Contact</a>
+            </nav>
+
+            <div class="header-actions">
+                <a href="mailto:sriyansraj02@gmail.com" class="btn-primary btn-compact desktop-cta">Get in Touch</a>
+                <button type="button" class="menu-toggle" id="menuToggle" aria-label="Toggle navigation menu"
+                    aria-expanded="false" aria-controls="mobileDrawer">
+                    <span></span>
+                    <span></span>
+                </button>
             </div>
         </div>
-        <div class="hero-image-container reveal fade-right">
-            <img src="profile.png" alt="Sriyans Raj" class="hero-image"
-                onerror="this.src='https://images.unsplash.com/photo-1542831371-29b0f74f9713?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80'">
-        </div>
-        <a href="#about" class="scroll-indicator">
-            <span>Scroll</span>
-            <div class="scroll-arrow"></div>
-        </a>
     </header>
 
-    <!-- ABOUT -->
-    <section id="about" class="section">
-        <h2 class="section-title reveal fade-up">About Me</h2>
-        <div class="about-grid">
-            <div class="about-text reveal fade-left">
-                <p>Hello! I'm <strong>Sriyans Raj</strong>, a Class 11 student under the ISC board, based in India. I
-                    have a deep passion for <strong>vibe coding</strong> — creating beautiful, functional, and aesthetic
-                    digital experiences that feel alive.</p>
-                <p>My journey started when I was just <strong>12 years old</strong>, building games on Scratch. Since
-                    then, I've evolved into building full web applications with HTML, CSS, JavaScript, and more. I
-                    believe that code should not just work — it should <em>feel</em> beautiful.</p>
-                <p>When I'm not coding, I'm exploring new technologies, designing UI concepts, and dreaming up the next
-                    big project.</p>
-            </div>
-            <div class="about-stats reveal fade-right">
-                <div class="stat-item">
-                    <span class="stat-number" data-target="3">0</span><span class="stat-plus">+</span>
-                    <span class="stat-label">Major Projects</span>
-                </div>
-                <div class="stat-item">
-                    <span class="stat-number" data-target="5">0</span><span class="stat-plus">+</span>
-                    <span class="stat-label">Technologies</span>
-                </div>
-                <div class="stat-item">
-                    <span class="stat-number" data-target="6">0</span><span class="stat-plus">+</span>
-                    <span class="stat-label">Years Coding</span>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- JOURNEY TIMELINE -->
-    <section id="journey" class="section section-alt">
-        <h2 class="section-title reveal fade-up">My Journey</h2>
-        <div class="timeline">
-            <div class="timeline-item reveal fade-left">
-                <div class="timeline-dot"></div>
-                <div class="timeline-content">
-                    <span class="timeline-year">~2020</span>
-                    <h3>The Beginning — Scratch</h3>
-                    <p>Started building games on Scratch at around 12 years old as <strong>I-AM-GAME-BUILDER</strong>.
-                        Discovered the joy of making things interactive.</p>
-                </div>
-            </div>
-            <div class="timeline-item reveal fade-right">
-                <div class="timeline-dot"></div>
-                <div class="timeline-content">
-                    <span class="timeline-year">2023</span>
-                    <h3>Learning HTML & CSS</h3>
-                    <p>Picked up web development and started creating beautiful static pages. Fell in love with CSS
-                        animations and design.</p>
-                </div>
-            </div>
-            <div class="timeline-item reveal fade-left">
-                <div class="timeline-dot"></div>
-                <div class="timeline-content">
-                    <span class="timeline-year">2024</span>
-                    <h3>Java & Python</h3>
-                    <p>Began learning Java for ISC curriculum and Python for scripting. Built stronger logical thinking
-                        and problem-solving skills.</p>
-                </div>
-            </div>
-            <div class="timeline-item reveal fade-right">
-                <div class="timeline-dot"></div>
-                <div class="timeline-content">
-                    <span class="timeline-year">2025</span>
-                    <h3>Major Web Projects</h3>
-                    <p>Launched Jarvis, Calm & Focus, and Clock — full interactive websites deployed on GitHub Pages.
-                    </p>
-                </div>
-            </div>
-            <div class="timeline-item reveal fade-left">
-                <div class="timeline-dot"></div>
-                <div class="timeline-content">
-                    <span class="timeline-year">2026</span>
-                    <h3>Vibe Coding Era</h3>
-                    <p>Now focused on creating premium, aesthetic web experiences. Building this portfolio and exploring
-                        advanced CSS and JS.</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- SKILLS -->
-    <section id="skills" class="section">
-        <h2 class="section-title reveal fade-up">Skills & Tools</h2>
-        <div class="skills-grid">
-            <div class="skill-card reveal fade-up delay-1">
-                <div class="skill-icon-wrap"><i class="fab fa-html5"></i></div>
-                <h3>HTML5</h3>
-                <div class="skill-bar">
-                    <div class="skill-fill" data-width="90%"></div>
-                </div>
-            </div>
-            <div class="skill-card reveal fade-up delay-2">
-                <div class="skill-icon-wrap"><i class="fab fa-css3-alt"></i></div>
-                <h3>CSS3</h3>
-                <div class="skill-bar">
-                    <div class="skill-fill" data-width="85%"></div>
-                </div>
-            </div>
-            <div class="skill-card reveal fade-up delay-3">
-                <div class="skill-icon-wrap"><i class="fab fa-js-square"></i></div>
-                <h3>JavaScript</h3>
-                <div class="skill-bar">
-                    <div class="skill-fill" data-width="70%"></div>
-                </div>
-            </div>
-            <div class="skill-card reveal fade-up delay-4">
-                <div class="skill-icon-wrap"><i class="fab fa-java"></i></div>
-                <h3>Java</h3>
-                <div class="skill-bar">
-                    <div class="skill-fill" data-width="75%"></div>
-                </div>
-            </div>
-            <div class="skill-card reveal fade-up delay-5">
-                <div class="skill-icon-wrap"><i class="fab fa-python"></i></div>
-                <h3>Python</h3>
-                <div class="skill-bar">
-                    <div class="skill-fill" data-width="50%"></div>
-                </div>
-            </div>
-            <div class="skill-card reveal fade-up delay-6">
-                <div class="skill-icon-wrap"><i class="fab fa-github"></i></div>
-                <h3>Git & GitHub</h3>
-                <div class="skill-bar">
-                    <div class="skill-fill" data-width="65%"></div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- PROJECTS -->
-    <section id="projects" class="section section-alt">
-        <h2 class="section-title reveal fade-up">Featured Projects</h2>
-        <div class="projects-showcase">
-            <!-- Jarvis -->
-            <div class="project-card-large reveal fade-left">
-                <div class="project-image-wrapper">
-                    <img src="https://images.unsplash.com/photo-1485827404703-89b55fcc595e?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
-                        alt="Jarvis AI Assistant" class="project-image">
-                    <div class="project-overlay">
-                        <a href="https://sriyansraj.github.io/Jarvis/" target="_blank" class="btn primary-btn">Live Demo
-                            <i class="fas fa-external-link-alt"></i></a>
-                    </div>
-                </div>
-                <div class="project-details">
-                    <span class="project-tag">⭐ Featured</span>
-                    <h3>Jarvis — AI Assistant</h3>
-                    <p>An intelligent assistant interface with a futuristic UI, voice interactions, and smooth
-                        animations. Inspired by Iron Man's Jarvis.</p>
-                    <div class="tech-tags">
-                        <span>HTML</span><span>CSS</span><span>JavaScript</span>
-                    </div>
-                </div>
-            </div>
-            <!-- Calm and Focus -->
-            <div class="project-card-large reveal fade-right">
-                <div class="project-image-wrapper">
-                    <img src="calm.png" alt="Calm and Focus" class="project-image"
-                        onerror="this.src='https://images.unsplash.com/photo-1507525428034-b723cf961d3e?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80'">
-                    <div class="project-overlay">
-                        <a href="https://sriyansraj.github.io/Calm-and-Focus/" target="_blank"
-                            class="btn primary-btn">Live Demo <i class="fas fa-external-link-alt"></i></a>
-                    </div>
-                </div>
-                <div class="project-details">
-                    <span class="project-tag">🧘 Wellness</span>
-                    <h3>Calm and Focus</h3>
-                    <p>A serene web experience designed to help you relax, meditate, and concentrate. Features ambient
-                        sounds and calming visuals.</p>
-                    <div class="tech-tags">
-                        <span>HTML</span><span>CSS</span><span>JavaScript</span>
-                    </div>
-                </div>
-            </div>
-            <!-- Clock -->
-            <div class="project-card-large reveal fade-left">
-                <div class="project-image-wrapper">
-                    <img src="clock.png" alt="Clock Project" class="project-image"
-                        onerror="this.src='https://images.unsplash.com/photo-1505968409348-bd000797c92e?auto=format&fit=crop&w=800&q=80'">
-                    <div class="project-overlay">
-                        <a href="https://sriyansraj.github.io/Clock/" target="_blank" class="btn primary-btn">Live Demo
-                            <i class="fas fa-external-link-alt"></i></a>
-                    </div>
-                </div>
-                <div class="project-details">
-                    <span class="project-tag">⏰ Utility</span>
-                    <h3>Clock</h3>
-                    <p>A sleek, modern digital clock with beautiful typography, smooth second-hand animations, and a
-                        minimalist aesthetic.</p>
-                    <div class="tech-tags">
-                        <span>HTML</span><span>CSS</span><span>JavaScript</span>
-                    </div>
-                </div>
-            </div>
-            <!-- Advanced Scientific Calculator -->
-            <div class="project-card-large reveal fade-right">
-                <div class="project-image-wrapper">
-                    <img src="https://images.unsplash.com/photo-1509228468518-180dd4864904?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
-                        alt="Advanced Scientific Calculator" class="project-image">
-                    <div class="project-overlay">
-                        <a href="https://sriyansraj.github.io/Calc/" target="_blank" class="btn primary-btn">Live Demo
-                            <i class="fas fa-external-link-alt"></i></a>
-                    </div>
-                </div>
-                <div class="project-details">
-                    <span class="project-tag">🧮 Tool</span>
-                    <h3>Advanced Scientific Calculator</h3>
-                    <p>An overpowered calculator that handles basic arithmetic, all trigonometric functions, and complex
-                        physics/math computations. Input volume and height to instantly find the radius of a cylinder,
-                        manipulate physics formulas like power and force, and solve intricate shapes effortlessly.</p>
-                    <div class="tech-tags">
-                        <span>HTML</span><span>CSS</span><span>JavaScript</span>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- GITHUB -->
-    <section id="github" class="section">
-        <h2 class="section-title reveal fade-up">GitHub Activity</h2>
-        <div class="github-card reveal fade-up">
-            <div class="github-header">
-                <img src="https://avatars.githubusercontent.com/SRIYANSRAJ" alt="GitHub Avatar" class="github-avatar"
-                    onerror="this.style.display='none'">
-                <div>
-                    <h3>SRIYANSRAJ</h3>
-                    <p>Explore all my repositories and open-source contributions.</p>
-                </div>
-            </div>
-            <div class="github-contrib">
-                <img src="https://ghchart.rshah.org/D4A373/SRIYANSRAJ" alt="GitHub Contribution Chart"
-                    class="github-chart" onerror="this.style.display='none'">
-            </div>
-            <a href="https://github.com/SRIYANSRAJ" target="_blank" class="btn primary-btn">Visit My GitHub <i
-                    class="fab fa-github"></i></a>
-        </div>
-    </section>
-
-    <!-- SCRATCH -->
-    <section id="scratch" class="section section-alt">
-        <h2 class="section-title reveal fade-up">Where It All Began — Scratch</h2>
-        <div class="scratch-section reveal fade-up">
-            <div class="scratch-icon">🎮</div>
-            <h3>I-AM-GAME-BUILDER</h3>
-            <p>Before I wrote a single line of HTML, I was building games on <strong>Scratch</strong> at around 12 years
-                old. This is where my love for creating interactive experiences was born. From platformers to
-                animations, Scratch taught me the fundamentals of logic, events, and creativity.</p>
-            <a href=" https://scratch.mit.edu/users/I-AM-A-GAME-BUILDER/" target="_blank" class="btn primary-btn">View
-                My Scratch Profile <i class="fas fa-external-link-alt"></i></a>
-        </div>
-    </section>
-
-    <!-- FUN FACTS / MARQUEE -->
-    <section id="funfacts" class="section">
-        <h2 class="section-title reveal fade-up">Fun Facts</h2>
-        <div class="facts-grid">
-            <div class="fact-card reveal fade-up delay-1">
-                <div class="fact-emoji">💻</div>
-                <p>Started coding at <strong>12 years old</strong></p>
-            </div>
-            <div class="fact-card reveal fade-up delay-2">
-                <div class="fact-emoji">🇮🇳</div>
-                <p>Proudly based in <strong>India</strong></p>
-            </div>
-            <div class="fact-card reveal fade-up delay-3">
-                <div class="fact-emoji">🎨</div>
-                <p>Obsessed with <strong>aesthetic design</strong></p>
-            </div>
-            <div class="fact-card reveal fade-up delay-4">
-                <div class="fact-emoji">🎮</div>
-                <p>Built games on <strong>Scratch</strong> first</p>
-            </div>
-            <div class="fact-card reveal fade-up delay-5">
-                <div class="fact-emoji">☕</div>
-                <p>Powered by <strong>curiosity & chai</strong></p>
-            </div>
-            <div class="fact-card reveal fade-up delay-6">
-                <div class="fact-emoji">🚀</div>
-                <p>Passionate about <strong>vibe coding</strong></p>
-            </div>
-        </div>
-    </section>
-
-    <!-- MARQUEE -->
-    <div class="marquee-wrapper">
-        <div class="marquee-track">
-            <span>HTML &bull; CSS &bull; JavaScript &bull; Java &bull; Python &bull; Scratch &bull; GitHub &bull; Vibe
-                Coding &bull; Web Design &bull; Aesthetic UI &bull; </span>
-            <span>HTML &bull; CSS &bull; JavaScript &bull; Java &bull; Python &bull; Scratch &bull; GitHub &bull; Vibe
-                Coding &bull; Web Design &bull; Aesthetic UI &bull; </span>
-        </div>
+    <!-- Mobile Navigation Drawer -->
+    <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
+        <nav class="mobile-drawer-nav" aria-label="Mobile Navigation">
+            <a href="#projects">Projects</a>
+            <a href="#about">About</a>
+            <a href="#journey">Journey</a>
+            <a href="#contact">Contact</a>
+            <a href="mailto:sriyansraj02@gmail.com" class="btn-primary mobile-cta">Get in Touch</a>
+        </nav>
     </div>
 
-    <!-- CONTACT -->
-    <section id="contact" class="section section-alt">
-        <h2 class="section-title reveal fade-up">Let's Connect</h2>
-        <p class="contact-subtitle reveal fade-up">I'm always open to discussing new projects, creative ideas, or
-            opportunities.</p>
-        <div class="contact-grid">
-            <a href="mailto:sriyansraj02@gmail.com" class="contact-card-item reveal fade-up delay-1">
-                <i class="fas fa-envelope"></i>
-                <h4>Email</h4>
-                <p>sriyansraj02@gmail.com</p>
-            </a>
-            <a href="https://github.com/SRIYANSRAJ" target="_blank" class="contact-card-item reveal fade-up delay-2">
-                <i class="fab fa-github"></i>
-                <h4>GitHub</h4>
-                <p>SRIYANSRAJ</p>
-            </a>
-            <a href="https://scratch.mit.edu/users/I-AM-A-GAME-BUILDER/" target="_blank"
-                class="contact-card-item reveal fade-up delay-3">
-                <i class="fas fa-cat"></i>
-                <h4>Scratch</h4>
-                <p>I-AM-GAME-BUILDER</p>
-            </a>
+    <main>
+        <!-- HERO SECTION -->
+        <section class="hero-section" id="hero">
+            <div class="container">
+                <div class="hero-split">
+                    <div class="hero-copy">
+                        <p class="eyebrow-meta">
+                            <span class="status-pill"><span class="status-dot" aria-hidden="true"></span>Available for collaborations</span>
+                            <span aria-hidden="true">·</span>
+                            <span>Team KITT</span>
+                            <span aria-hidden="true">·</span>
+                            <span id="istClock">India · IST</span>
+                        </p>
+                        <h1 class="hero-title">Building browser-native engineering studios &amp; crisp web tools.</h1>
+                        <p class="hero-lead">
+                            I'm <strong>Sriyans Raj</strong> — a developer crafting interactive digital logic
+                            simulators, 3D virtual electronics workbenches, and minimalist web applications that feel
+                            effortless to use.
+                        </p>
+                        <div class="hero-cta-row">
+                            <a href="#projects" class="btn-primary">Explore Projects</a>
+                            <a href="https://github.com/SRIYANSRAJ" target="_blank" rel="noopener noreferrer"
+                                class="btn-secondary">
+                                GitHub
+                                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M7 17L17 7" />
+                                    <path d="M7 7h10v10" />
+                                </svg>
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="hero-media-frame">
+                        <div class="media-fallback" aria-hidden="true">
+                            <span>Sriyans Raj · Studio Workspace</span>
+                        </div>
+                        <img src="hero_aesthetic_studio_1796995025298.jpg"
+                            alt="Isometric 3D technical composition of translucent glass logic modules and cobalt optical circuit traces"
+                            class="hero-media-img" referrerpolicy="no-referrer">
+                    </div>
+                </div>
+
+                <!-- Full-Width Metrics Strip Below Split -->
+                <div class="metrics-strip" aria-label="Highlights">
+                    <div class="metric-cell">
+                        <span class="metric-value">06</span>
+                        <span class="metric-label">Shipped Projects</span>
+                    </div>
+                    <div class="metric-cell">
+                        <span class="metric-value">6+ yrs</span>
+                        <span class="metric-label">Coding Since Age 12</span>
+                    </div>
+                    <div class="metric-cell">
+                        <span class="metric-value">2</span>
+                        <span class="metric-label">Browser Simulators</span>
+                    </div>
+                    <div class="metric-cell">
+                        <span class="metric-value">Team KITT</span>
+                        <span class="metric-label">Co-Creator &amp; Architect</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- MARQUEE RIBBON -->
+        <div class="ribbon-divider" aria-hidden="true">
+            <div class="ribbon-track">
+                <span>DigiLab by Sriyans &middot; KITT Workspace &middot; Digital Logic Simulation &middot; 3D
+                    Breadboard Lab &middot; MNA Analog Solver &middot; Minimalist Web Tools &middot;&nbsp;</span>
+                <span>DigiLab by Sriyans &middot; KITT Workspace &middot; Digital Logic Simulation &middot; 3D
+                    Breadboard Lab &middot; MNA Analog Solver &middot; Minimalist Web Tools &middot;&nbsp;</span>
+            </div>
         </div>
-    </section>
+
+        <!-- PROJECTS BENTO SECTION -->
+        <section class="section-block" id="projects">
+            <div class="container">
+                <div class="section-header-row">
+                    <div>
+                        <p class="section-kicker">Selected Works</p>
+                        <h2 class="section-heading">Projects &amp; Engineering Studios</h2>
+                    </div>
+
+                    <div class="filter-bar" role="tablist" aria-label="Filter projects by category">
+                        <button type="button" class="filter-btn is-active" data-filter="all" role="tab"
+                            aria-selected="true">All Projects</button>
+                        <button type="button" class="filter-btn" data-filter="engineering" role="tab"
+                            aria-selected="false">Engineering &amp; Sims</button>
+                        <button type="button" class="filter-btn" data-filter="web" role="tab"
+                            aria-selected="false">Web Apps &amp; Tools</button>
+                    </div>
+                </div>
+
+                <div class="bento-grid" id="projectsGrid">
+                    <!-- 1. DigiLab by Sriyans (Featured Wide Card) -->
+                    <article class="bento-card bento-wide" data-category="engineering" data-project="digilab">
+                        <div class="card-media card-media-wide">
+                            <div class="media-fallback" aria-hidden="true">
+                                <span>DigiLab by Sriyans</span>
+                            </div>
+                            <img src="digilab_logic_simulator_1796994614482.jpg"
+                                alt="Isometric 3D frosted glass logic-gate matrix and obsidian microchip modules with cobalt signal pathways"
+                                referrerpolicy="no-referrer">
+                        </div>
+                        <div class="card-body">
+                            <div class="card-meta">
+                                <span>Flagship Studio</span>
+                                <span aria-hidden="true">·</span>
+                                <span>Team KITT</span>
+                                <span aria-hidden="true">·</span>
+                                <span>2026</span>
+                            </div>
+                            <h3 class="card-title">DigiLab by Sriyans</h3>
+                            <p class="card-summary">
+                                Browser-native digital logic simulator, Boolean verification workbench, and real-time
+                                collaborative circuit studio. Features 4-state signal resolution (0/1/X/Z), hierarchical
+                                custom ICs, Truth Table &amp; K-Map solver, Boolean-to-circuit synthesis, oscilloscope,
+                                and live multiplayer rooms.
+                            </p>
+                            <div class="stack-pills" aria-label="Tech stack"><span class="stack-pill">React 19</span><span class="stack-pill">TypeScript</span><span class="stack-pill">Tailwind CSS</span><span class="stack-pill">Supabase Realtime</span><span class="stack-pill">Vitest</span></div>
+                            <div class="card-actions">
+                                <a href="https://logic-gates-simulator-4jo.pages.dev/" target="_blank"
+                                    rel="noopener noreferrer" class="btn-primary btn-compact">
+                                    Live Studio
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                                        aria-hidden="true">
+                                        <path d="M7 17L17 7" />
+                                        <path d="M7 7h10v10" />
+                                    </svg>
+                                </a>
+                                <button type="button" class="btn-ghost btn-compact" data-open-modal="digilab">
+                                    Case Study
+                                </button>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- 2. KITT Workspace (Featured Wide Card) -->
+                    <article class="bento-card bento-wide" data-category="engineering" data-project="kitt">
+                        <div class="card-media card-media-wide">
+                            <div class="media-fallback" aria-hidden="true">
+                                <span>KITT Workspace</span>
+                            </div>
+                            <img src="kitt_virtual_hardware_1796994615896.jpg"
+                                alt="Isometric 3D translucent acrylic electronics breadboard with integrated circuits and cobalt optical jumper arcs"
+                                referrerpolicy="no-referrer">
+                        </div>
+                        <div class="card-body">
+                            <div class="card-meta">
+                                <span>Flagship Workstation</span>
+                                <span aria-hidden="true">·</span>
+                                <span>Team KITT</span>
+                                <span aria-hidden="true">·</span>
+                                <span>2026</span>
+                            </div>
+                            <h3 class="card-title">KITT Workspace</h3>
+                            <p class="card-summary">
+                                Full-stack electronics engineering and virtual hardware workspace combining an MNA
+                                analog solver, deterministic digital logic engine, Three.js 3D virtual breadboard,
+                                multi-terminal sensor modules, dual-trace oscilloscope, virtual MCU C++ IDE, PCB layout
+                                viewer, and AI circuit copilot.
+                            </p>
+                            <div class="stack-pills" aria-label="Tech stack"><span class="stack-pill">React 19</span><span class="stack-pill">Three.js</span><span class="stack-pill">MNA Solver</span><span class="stack-pill">TypeScript</span><span class="stack-pill">Express</span></div>
+                            <div class="card-actions">
+                                <a href="https://workspace-dge.pages.dev/" target="_blank" rel="noopener noreferrer"
+                                    class="btn-primary btn-compact">
+                                    Live Workspace
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                                        aria-hidden="true">
+                                        <path d="M7 17L17 7" />
+                                        <path d="M7 7h10v10" />
+                                    </svg>
+                                </a>
+                                <button type="button" class="btn-ghost btn-compact" data-open-modal="kitt">
+                                    Case Study
+                                </button>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- 3. Jarvis -->
+                    <article class="bento-card" data-category="web" data-project="jarvis">
+                        <div class="card-media">
+                            <div class="media-fallback" aria-hidden="true">
+                                <span>Jarvis AI Assistant</span>
+                            </div>
+                            <img src="jarvis_voice_interface_1796994614822.jpg"
+                                alt="Isometric 3D concentric frosted glass rings and obsidian voice core with cobalt harmonic waveform"
+                                referrerpolicy="no-referrer">
+                        </div>
+                        <div class="card-body">
+                            <div class="card-meta">
+                                <span>Voice Interface</span>
+                                <span aria-hidden="true">·</span>
+                                <span>2025</span>
+                            </div>
+                            <h3 class="card-title">Jarvis — AI Assistant</h3>
+                            <p class="card-summary">
+                                An interactive voice assistant web interface featuring acoustic feedback visuals,
+                                keyboard commands, and clean dark-surface telemetry.
+                            </p>
+                            <div class="stack-pills" aria-label="Tech stack"><span class="stack-pill">HTML5</span><span class="stack-pill">CSS3</span><span class="stack-pill">JavaScript</span></div>
+                            <div class="card-actions">
+                                <a href="https://sriyansraj.github.io/Jarvis/" target="_blank"
+                                    rel="noopener noreferrer" class="btn-secondary btn-compact">
+                                    Live Demo
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                                        aria-hidden="true">
+                                        <path d="M7 17L17 7" />
+                                        <path d="M7 7h10v10" />
+                                    </svg>
+                                </a>
+                                <button type="button" class="btn-ghost btn-compact" data-open-modal="jarvis">
+                                    Details
+                                </button>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- 4. Calm & Focus -->
+                    <article class="bento-card" data-category="web" data-project="calm">
+                        <div class="card-media">
+                            <div class="media-fallback" aria-hidden="true">
+                                <span>Calm and Focus</span>
+                            </div>
+                            <img src="calm_focus_workspace_1796994616072.jpg"
+                                alt="Isometric 3D balanced frosted glass discs and obsidian precision ring with calm cobalt arc indicator"
+                                referrerpolicy="no-referrer">
+                        </div>
+                        <div class="card-body">
+                            <div class="card-meta">
+                                <span>Wellness &amp; Focus</span>
+                                <span aria-hidden="true">·</span>
+                                <span>2025</span>
+                            </div>
+                            <h3 class="card-title">Calm and Focus</h3>
+                            <p class="card-summary">
+                                A distraction-free study and meditation workspace with ambient soundscapes, breathing
+                                cadence guides, and quiet visual transitions.
+                            </p>
+                            <div class="stack-pills" aria-label="Tech stack"><span class="stack-pill">HTML5</span><span class="stack-pill">CSS3</span><span class="stack-pill">JavaScript</span></div>
+                            <div class="card-actions">
+                                <a href="https://sriyansraj.github.io/Calm-and-Focus/" target="_blank"
+                                    rel="noopener noreferrer" class="btn-secondary btn-compact">
+                                    Live Demo
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                                        aria-hidden="true">
+                                        <path d="M7 17L17 7" />
+                                        <path d="M7 7h10v10" />
+                                    </svg>
+                                </a>
+                                <button type="button" class="btn-ghost btn-compact" data-open-modal="calm">
+                                    Details
+                                </button>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- 5. Clock -->
+                    <article class="bento-card" data-category="web" data-project="clock">
+                        <div class="card-media">
+                            <div class="media-fallback" aria-hidden="true">
+                                <span>Minimalist Digital Clock</span>
+                            </div>
+                            <img src="minimalist_digital_clock_1796994617664.jpg"
+                                alt="Isometric 3D matte obsidian aluminum and frosted glass chronometer with cobalt geometric time segments"
+                                referrerpolicy="no-referrer">
+                        </div>
+                        <div class="card-body">
+                            <div class="card-meta">
+                                <span>Timepiece Utility</span>
+                                <span aria-hidden="true">·</span>
+                                <span>2025</span>
+                            </div>
+                            <h3 class="card-title">Clock</h3>
+                            <p class="card-summary">
+                                A precision digital timepiece built with crisp tabular numerals, ambient light
+                                themes, and zero-clutter readability.
+                            </p>
+                            <div class="stack-pills" aria-label="Tech stack"><span class="stack-pill">HTML5</span><span class="stack-pill">CSS3</span><span class="stack-pill">JavaScript</span></div>
+                            <div class="card-actions">
+                                <a href="https://sriyansraj.github.io/Clock/" target="_blank"
+                                    rel="noopener noreferrer" class="btn-secondary btn-compact">
+                                    Live Demo
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                                        aria-hidden="true">
+                                        <path d="M7 17L17 7" />
+                                        <path d="M7 7h10v10" />
+                                    </svg>
+                                </a>
+                                <button type="button" class="btn-ghost btn-compact" data-open-modal="clock">
+                                    Details
+                                </button>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- 6. Advanced Scientific Calculator (Custom Vector Visual) -->
+                    <article class="bento-card" data-category="engineering" data-project="calc">
+                        <div class="card-media card-media-vector" aria-hidden="true">
+                            <div class="calc-visual">
+                                <div class="calc-visual-grid"></div>
+                                <div class="calc-visual-screen">
+                                    <span class="calc-eq">r = &radic;(V / &pi;h)</span>
+                                    <span class="calc-val">14.2857</span>
+                                </div>
+                                <div class="calc-visual-keys">
+                                    <span>sin</span>
+                                    <span>cos</span>
+                                    <span>tan</span>
+                                    <span>&pi;</span>
+                                    <span>F=ma</span>
+                                    <span>P=W/t</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <div class="card-meta">
+                                <span>Physics &amp; Math</span>
+                                <span aria-hidden="true">·</span>
+                                <span>2025</span>
+                            </div>
+                            <h3 class="card-title">Advanced Scientific Calculator</h3>
+                            <p class="card-summary">
+                                Multi-mode scientific and physics formula solver supporting trigonometry, volume-to-radius
+                                cylinder geometry, and force/power equations.
+                            </p>
+                            <div class="stack-pills" aria-label="Tech stack"><span class="stack-pill">HTML5</span><span class="stack-pill">CSS3</span><span class="stack-pill">JavaScript</span></div>
+                            <div class="card-actions">
+                                <a href="https://sriyansraj.github.io/Calc/" target="_blank"
+                                    rel="noopener noreferrer" class="btn-secondary btn-compact">
+                                    Live Demo
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                                        aria-hidden="true">
+                                        <path d="M7 17L17 7" />
+                                        <path d="M7 7h10v10" />
+                                    </svg>
+                                </a>
+                                <button type="button" class="btn-ghost btn-compact" data-open-modal="calc">
+                                    Details
+                                </button>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- ABOUT & SKILLS SECTION -->
+        <section class="section-block section-surface" id="about">
+            <div class="container">
+                <div class="about-layout">
+                    <div class="about-narrative">
+                        <p class="section-kicker">Background &amp; Craft</p>
+                        <h2 class="section-heading">Simple surfaces, serious engineering underneath.</h2>
+                        <p>
+                            I'm <strong>Sriyans Raj</strong>, a Class 11 ISC student based in India. My path into
+                            software started at age 12 building interactive games on Scratch as
+                            <a href="https://scratch.mit.edu/users/I-AM-A-GAME-BUILDER/" target="_blank"
+                                rel="noopener noreferrer" class="inline-link">I-AM-A-GAME-BUILDER</a>, and grew into
+                            architecting full browser-native simulation engines.
+                        </p>
+                        <p>
+                            With <strong>Team KITT</strong>, I co-created <strong>DigiLab by Sriyans</strong> and
+                            <strong>KITT Workspace</strong> — combining deterministic digital logic, Modified Nodal
+                            Analysis (MNA) analog solving, Three.js 3D hardware labs, and real-time collaboration
+                            directly in the browser.
+                        </p>
+                        <div class="about-links-row">
+                            <a href="https://github.com/SRIYANSRAJ" target="_blank" rel="noopener noreferrer"
+                                class="inline-link">GitHub Profile &rarr;</a>
+                            <a href="https://scratch.mit.edu/users/I-AM-A-GAME-BUILDER/" target="_blank"
+                                rel="noopener noreferrer" class="inline-link">Scratch Roots &rarr;</a>
+                        </div>
+                    </div>
+
+                    <div class="skills-panel">
+                        <h3 class="panel-heading">Engineering Stack &amp; Capabilities</h3>
+                        <div class="capability-groups">
+                            <div>
+                                <p class="capability-group-title">Simulation &amp; 3D</p>
+                                <div class="capability-tags">
+                                    <span class="capability-tag">4-State Digital Logic</span>
+                                    <span class="capability-tag">MNA Analog Solver</span>
+                                    <span class="capability-tag">Three.js</span>
+                                    <span class="capability-tag">Karnaugh / SOP Synthesis</span>
+                                </div>
+                            </div>
+                            <div>
+                                <p class="capability-group-title">Frontend &amp; Interface</p>
+                                <div class="capability-tags">
+                                    <span class="capability-tag">React 19</span>
+                                    <span class="capability-tag">TypeScript</span>
+                                    <span class="capability-tag">Tailwind CSS</span>
+                                    <span class="capability-tag">HTML5 &amp; CSS3</span>
+                                </div>
+                            </div>
+                            <div>
+                                <p class="capability-group-title">Languages &amp; Core</p>
+                                <div class="capability-tags">
+                                    <span class="capability-tag">JavaScript (ES6+)</span>
+                                    <span class="capability-tag">Java (ISC)</span>
+                                    <span class="capability-tag">Python</span>
+                                </div>
+                            </div>
+                            <div>
+                                <p class="capability-group-title">Realtime &amp; Tooling</p>
+                                <div class="capability-tags">
+                                    <span class="capability-tag">Supabase Realtime</span>
+                                    <span class="capability-tag">Express</span>
+                                    <span class="capability-tag">Vitest</span>
+                                    <span class="capability-tag">Git &amp; Vite</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- GitHub Contribution Heatmap -->
+                <div class="github-heatmap-card" aria-label="GitHub Contribution Activity">
+                    <div class="heatmap-header">
+                        <div class="heatmap-title-wrap">
+                            <h3 class="heatmap-title">GitHub Activity</h3>
+                            <span class="heatmap-handle">@SRIYANSRAJ</span>
+                        </div>
+                        <span class="heatmap-summary" id="heatmapSummary">Loading recent contributions…</span>
+                    </div>
+                    <div class="heatmap-scroll">
+                        <div class="heatmap-grid" id="githubHeatmapGrid" role="img"
+                            aria-label="52-week GitHub contribution heatmap"></div>
+                    </div>
+                    <div class="heatmap-footer">
+                        <a href="https://github.com/SRIYANSRAJ" target="_blank" rel="noopener noreferrer"
+                            class="inline-link">View full profile on GitHub &rarr;</a>
+                        <div class="heatmap-legend" aria-label="Contribution intensity legend">
+                            <span>Less</span>
+                            <span class="heatmap-cell" data-level="0"></span>
+                            <span class="heatmap-cell" data-level="1"></span>
+                            <span class="heatmap-cell" data-level="2"></span>
+                            <span class="heatmap-cell" data-level="3"></span>
+                            <span class="heatmap-cell" data-level="4"></span>
+                            <span>More</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- JOURNEY SECTION -->
+        <section class="section-block" id="journey">
+            <div class="container">
+                <div class="section-header-compact">
+                    <p class="section-kicker">Timeline</p>
+                    <h2 class="section-heading">From Scratch games to circuit simulators.</h2>
+                </div>
+
+                <ol class="editorial-timeline">
+                    <li class="timeline-entry">
+                        <span class="entry-year">2020</span>
+                        <div class="entry-content">
+                            <h3>The Beginning — Scratch</h3>
+                            <p>Started building interactive platformers and logic experiments on Scratch at age 12 under
+                                the handle I-AM-A-GAME-BUILDER.</p>
+                        </div>
+                    </li>
+                    <li class="timeline-entry">
+                        <span class="entry-year">2023</span>
+                        <div class="entry-content">
+                            <h3>HTML5 &amp; CSS Foundations</h3>
+                            <p>Transitioned to web development, exploring responsive layouts, semantic markup, and clean
+                                CSS motion.</p>
+                        </div>
+                    </li>
+                    <li class="timeline-entry">
+                        <span class="entry-year">2024</span>
+                        <div class="entry-content">
+                            <h3>Java &amp; Python</h3>
+                            <p>Deepened algorithmic problem-solving with Java for the ISC curriculum and Python
+                                scripting.</p>
+                        </div>
+                    </li>
+                    <li class="timeline-entry">
+                        <span class="entry-year">2025</span>
+                        <div class="entry-content">
+                            <h3>Interactive Web Applications</h3>
+                            <p>Launched Jarvis, Calm &amp; Focus, Clock, and the Scientific Calculator on GitHub Pages.
+                            </p>
+                        </div>
+                    </li>
+                    <li class="timeline-entry">
+                        <span class="entry-year">2026</span>
+                        <div class="entry-content">
+                            <h3>DigiLab &amp; KITT Workspace</h3>
+                            <p>Co-built DigiLab by Sriyans and KITT Workspace with Team KITT — bringing 4-state digital
+                                logic, MNA analog simulation, and 3D breadboarding to the browser.</p>
+                        </div>
+                    </li>
+                </ol>
+            </div>
+        </section>
+
+        <!-- CONTACT SECTION -->
+        <section class="section-block section-surface" id="contact">
+            <div class="container">
+                <div class="contact-box">
+                    <div class="contact-copy">
+                        <p class="section-kicker">Connect</p>
+                        <h2 class="section-heading">Open to engineering collaborations &amp; creative ideas.</h2>
+                        <p>
+                            Whether you want to test DigiLab, explore KITT Workspace, or discuss web and hardware
+                            projects, feel free to reach out directly.
+                        </p>
+                    </div>
+                    <div class="contact-channels">
+                        <a href="mailto:sriyansraj02@gmail.com" class="channel-row">
+                            <span class="channel-label">Email</span>
+                            <span class="channel-value">sriyansraj02@gmail.com</span>
+                        </a>
+                        <a href="https://github.com/SRIYANSRAJ" target="_blank" rel="noopener noreferrer"
+                            class="channel-row">
+                            <span class="channel-label">GitHub</span>
+                            <span class="channel-value">github.com/SRIYANSRAJ</span>
+                        </a>
+                        <button type="button" class="channel-row channel-copy-btn" data-copy-value="cookergnat46828"
+                            aria-label="Copy Discord username cookergnat46828">
+                            <span class="channel-label">Discord</span>
+                            <span class="channel-value">cookergnat46828 <span class="copy-hint" aria-hidden="true">Copy</span></span>
+                        </button>
+                        <a href="https://scratch.mit.edu/users/I-AM-A-GAME-BUILDER/" target="_blank"
+                            rel="noopener noreferrer" class="channel-row">
+                            <span class="channel-label">Scratch</span>
+                            <span class="channel-value">I-AM-A-GAME-BUILDER</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
 
     <!-- FOOTER -->
-    <footer>
-        <div class="footer-content">
-            <div class="footer-logo">SR<span class="logo-dot">.</span></div>
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <span class="footer-brand">Sriyans Raj &copy; 2026</span>
             <div class="footer-links">
-                <a href="#about">About</a>
                 <a href="#projects">Projects</a>
-                <a href="https://github.com/SRIYANSRAJ" target="_blank">GitHub</a>
-                <a href="#contact">Contact</a>
+                <a href="#about">About</a>
+                <a href="https://github.com/SRIYANSRAJ" target="_blank" rel="noopener noreferrer">GitHub</a>
+                <a href="mailto:sriyansraj02@gmail.com">Email</a>
             </div>
-            <p class="footer-copy">&copy; 2026 Sriyans Raj. Crafted with passion & vibe coding.</p>
         </div>
     </footer>
+
+    <!-- PROJECT CASE STUDY LIGHTBOX MODAL -->
+    <div class="modal-backdrop" id="projectModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"
+        hidden>
+        <div class="modal-panel">
+            <button type="button" class="modal-close" id="modalClose" aria-label="Close project details">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M18 6L6 18" />
+                    <path d="M6 6l12 12" />
+                </svg>
+            </button>
+            <div class="modal-meta" id="modalMeta"></div>
+            <h3 class="modal-title" id="modalTitle"></h3>
+            <p class="modal-desc" id="modalDesc"></p>
+            <div class="modal-highlights" id="modalHighlights"></div>
+            <p class="modal-stack" id="modalStack"></p>
+            <div class="modal-footer-actions">
+                <a href="#" target="_blank" rel="noopener noreferrer" class="btn-primary" id="modalLiveLink">
+                    Open Live Project
+                </a>
+                <button type="button" class="btn-ghost" id="modalCloseSecondary">Close</button>
+            </div>
+        </div>
+    </div>
 
     <script src="script.js"></script>
 </body>

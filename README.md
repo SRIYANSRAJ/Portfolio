@@ -43,7 +43,7 @@ A sleek, modern digital clock featuring minimalist typography, ultra-smooth seco
 
 ## 📈 My Journey
 
-* **2020 (The Beginning):** Discovered the joy of logic and interactivity making games on Scratch as `@I-AM-GAME-BUILDER`.
+* **2020 (The Beginning):** Discovered the joy of logic and interactivity making games on Scratch as `@I-AM-A-GAME-BUILDER`.
 * **2023 (Web Dev Entry):** Fell in love with web layouts, responsive design, and CSS animations.
 * **2024 (Logic & Scripting):** Strengthened backend problem-solving with Java and Python.
 * **2025 (Web Deployment):** Launched interactive projects (`Jarvis`, `Calm & Focus`, `Clock`) onto GitHub Pages.
@@ -58,7 +58,7 @@ I am always open to discussing new project ideas, creative designs, or coding op
 * **Email:** [sriyansraj02@gmail.com](mailto:sriyansraj02@gmail.com)
 * **GitHub:** [@SRIYANSRAJ](https://github.com/SRIYANSRAJ)
 * **Discord:** `cookergnat46828`
-* **Scratch:** [I-AM-GAME-BUILDER](https://scratch.mit.edu/users/I-AM-GAME-BUILDER/)
+* **Scratch:** [I-AM-A-GAME-BUILDER](https://scratch.mit.edu/users/I-AM-A-GAME-BUILDER/)
 
 ---
 Bottom line: **Code beautifully. Keep vibing.** ✨
